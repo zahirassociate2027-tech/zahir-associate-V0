@@ -1,3 +1,4 @@
+// @ts-nocheck -- vendored JS animation component; typing it risks changing behaviour
 "use client"
 
 import { useEffect, useRef } from "react"
