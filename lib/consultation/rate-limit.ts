@@ -17,8 +17,16 @@ export function memoryRateLimited(key: string): boolean {
   return recent.length > MAX_PER_WINDOW
 }
 
+export class MissingRateLimitSaltError extends Error {
+  constructor() {
+    super("RATE_LIMIT_SALT is not configured (min 32 characters).")
+  }
+}
+
+/** Dedicated salt only. Never falls back to any Supabase key; fails closed when unset or too short. */
 export function hashIp(ip: string): string {
-  const salt = process.env.RATE_LIMIT_SALT ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "za"
+  const salt = process.env.RATE_LIMIT_SALT
+  if (!salt || salt.length < 32) throw new MissingRateLimitSaltError()
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 40)
 }
 

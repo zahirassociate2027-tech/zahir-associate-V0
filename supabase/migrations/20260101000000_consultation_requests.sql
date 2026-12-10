@@ -33,7 +33,7 @@ create table if not exists public.consultation_requests (
   source text not null default 'website' check (source in ('website','chatbot','admin')),
   assigned_staff text check (assigned_staff is null or char_length(assigned_staff) <= 120),
   internal_remarks text check (internal_remarks is null or char_length(internal_remarks) <= 4000),
-  idempotency_key text unique,
+  idempotency_key text not null unique check (char_length(idempotency_key) between 16 and 100),
   ip_hash text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -78,6 +78,98 @@ drop trigger if exists consultation_requests_touch on public.consultation_reques
 create trigger consultation_requests_touch
   before update on public.consultation_requests
   for each row execute function public.touch_consultation_updated_at();
+
+-- Database-level duplicate guard: same mobile number + same service within 24 hours
+-- (Cancelled requests do not block a new one). A transaction-scoped advisory lock keyed on
+-- mobile+service serialises concurrent inserts, so two simultaneous submissions can never
+-- both pass the check. This fires for every insert, including direct ones.
+create or replace function public.guard_consultation_duplicate()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  perform pg_advisory_xact_lock(hashtextextended('consultation:' || new.mobile_number || ':' || new.service, 0));
+  if new.status <> 'Cancelled' and exists (
+    select 1 from public.consultation_requests r
+     where r.mobile_number = new.mobile_number
+       and r.service = new.service
+       and r.status <> 'Cancelled'
+       and r.created_at > now() - interval '24 hours'
+  ) then
+    raise exception 'duplicate_consultation' using errcode = '23505';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists consultation_requests_dupe_guard on public.consultation_requests;
+create trigger consultation_requests_dupe_guard
+  before insert on public.consultation_requests
+  for each row execute function public.guard_consultation_duplicate();
+
+-- Single atomic entry point for public submissions. Idempotent on p_idempotency_key and
+-- duplicate-safe under concurrency. Returns the existing reference when a retry or a
+-- 24-hour duplicate is detected.
+create or replace function public.submit_consultation_request(
+  p_idempotency_key text,
+  p_full_name text,
+  p_company_name text,
+  p_mobile_number text,
+  p_email text,
+  p_service text,
+  p_consultation_method text,
+  p_preferred_date date,
+  p_preferred_time time,
+  p_requirements text,
+  p_privacy_consent boolean,
+  p_source text,
+  p_ip_hash text
+) returns table (out_ref text, out_duplicate boolean)
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_ref text;
+begin
+  if p_idempotency_key is null or char_length(p_idempotency_key) < 16 then
+    raise exception 'idempotency_key_required' using errcode = '22023';
+  end if;
+
+  select r.request_ref into v_ref from public.consultation_requests r
+   where r.idempotency_key = p_idempotency_key;
+  if found then
+    return query select v_ref, true;
+    return;
+  end if;
+
+  begin
+    insert into public.consultation_requests (
+      idempotency_key, full_name, company_name, mobile_number, email, service,
+      consultation_method, preferred_date, preferred_time, requirements,
+      privacy_consent, source, ip_hash
+    ) values (
+      p_idempotency_key, p_full_name, p_company_name, p_mobile_number, p_email, p_service,
+      p_consultation_method, p_preferred_date, p_preferred_time, p_requirements,
+      p_privacy_consent, p_source, p_ip_hash
+    ) returning request_ref into v_ref;
+    return query select v_ref, false;
+    return;
+  exception when unique_violation then
+    -- Lost a race: either the same key or the same mobile+service within 24h.
+    select r.request_ref into v_ref from public.consultation_requests r
+     where r.idempotency_key = p_idempotency_key;
+    if not found then
+      select r.request_ref into v_ref from public.consultation_requests r
+       where r.mobile_number = p_mobile_number
+         and r.service = p_service
+         and r.status <> 'Cancelled'
+         and r.created_at > now() - interval '24 hours'
+       order by r.created_at desc limit 1;
+    end if;
+    if not found then
+      raise;
+    end if;
+    return query select v_ref, true;
+    return;
+  end;
+end;
+$$;
 
 -- Atomic admin update + audit trail.
 create or replace function public.admin_update_consultation(
@@ -130,12 +222,31 @@ grant select on public.admin_users to service_role;
 grant usage on sequence public.consultation_ref_seq to service_role;
 grant execute on function public.admin_update_consultation(uuid, text, text, text, uuid, text) to service_role;
 
+revoke all on function public.submit_consultation_request(text, text, text, text, text, text, text, date, time, text, boolean, text, text) from public, anon, authenticated;
+grant execute on function public.submit_consultation_request(text, text, text, text, text, text, text, date, time, text, boolean, text, text) to service_role;
+revoke all on function public.guard_consultation_duplicate() from public, anon, authenticated;
+revoke all on function public.touch_consultation_updated_at() from public, anon, authenticated;
+
 -- No RLS policies are created on purpose: anon and authenticated users cannot read,
 -- insert, update or delete any consultation data. The service role bypasses RLS and is
 -- only used inside server-side route handlers after validation / admin authorization.
 
-commit;
+-- Register the EXISTING Supabase Auth user as the first owner. No Auth user is created;
+-- if the account does not exist the whole migration aborts and nothing is applied.
+do $$
+declare
+  v_id uuid;
+  v_email text;
+begin
+  select id, email into v_id, v_email from auth.users
+   where lower(email) = 'zahirassociate2027@gmail.com';
+  if v_id is null then
+    raise exception 'Auth user zahirassociate2027@gmail.com not found; create it via Supabase Auth first';
+  end if;
+  insert into public.admin_users (user_id, email, full_name, role, is_active)
+  values (v_id, v_email, 'Zahir & Associate', 'owner', true)
+  on conflict (user_id) do update set role = 'owner', is_active = true;
+end;
+$$;
 
--- After approval, register the first owner (replace the email):
--- insert into public.admin_users (user_id, email, full_name, role)
--- select id, email, 'Md. Zahirul Islam', 'owner' from auth.users where email = 'owner@example.com';
+commit;

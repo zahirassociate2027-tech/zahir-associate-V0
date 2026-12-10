@@ -37,7 +37,13 @@ export async function POST(request: Request) {
   const input = parsed.data
 
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-  const ipHash = hashIp(forwarded || request.headers.get("x-real-ip") || "unknown")
+  let ipHash: string
+  try {
+    ipHash = hashIp(forwarded || request.headers.get("x-real-ip") || "unknown")
+  } catch (err) {
+    console.error("[consultations] configuration error:", err instanceof Error ? err.message : err)
+    return fail(503, "not_configured", "Consultation requests are temporarily unavailable. Please call us directly.")
+  }
 
   if (memoryRateLimited(ipHash)) {
     return fail(429, "rate_limited", "Too many requests. Please wait a few minutes and try again.")
@@ -56,52 +62,29 @@ export async function POST(request: Request) {
       return fail(429, "rate_limited", "Too many requests. Please wait a few minutes and try again.")
     }
 
-    if (input.idempotencyKey) {
-      const { data: existing } = await db
-        .from("consultation_requests")
-        .select("request_ref")
-        .eq("idempotency_key", input.idempotencyKey)
-        .maybeSingle()
-      if (existing) return NextResponse.json({ ok: true, duplicate: true, reference: existing.request_ref })
-    }
+    const { data, error } = await db.rpc("submit_consultation_request", {
+      p_idempotency_key: input.idempotencyKey,
+      p_full_name: input.fullName,
+      p_company_name: input.companyName ?? null,
+      p_mobile_number: input.mobile,
+      p_email: input.email ?? null,
+      p_service: input.service,
+      p_consultation_method: input.method,
+      p_preferred_date: input.preferredDate ?? null,
+      p_preferred_time: input.preferredTime ?? null,
+      p_requirements: input.requirements ?? null,
+      p_privacy_consent: true,
+      p_source: input.source,
+      p_ip_hash: ipHash,
+    })
 
-    const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
-    const { data: recent } = await db
-      .from("consultation_requests")
-      .select("request_ref")
-      .eq("mobile_number", input.mobile)
-      .eq("service", input.service)
-      .neq("status", "Cancelled")
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle()
-    if (recent) return NextResponse.json({ ok: true, duplicate: true, reference: recent.request_ref })
+    const row = Array.isArray(data) ? data[0] : data
+    if (error || !row) throw error ?? new Error("RPC returned no row")
 
-    const { data, error } = await db
-      .from("consultation_requests")
-      .insert({
-        full_name: input.fullName,
-        company_name: input.companyName ?? null,
-        mobile_number: input.mobile,
-        email: input.email ?? null,
-        service: input.service,
-        consultation_method: input.method,
-        preferred_date: input.preferredDate ?? null,
-        preferred_time: input.preferredTime ?? null,
-        requirements: input.requirements ?? null,
-        privacy_consent: true,
-        status: "New",
-        source: input.source,
-        idempotency_key: input.idempotencyKey ?? null,
-        ip_hash: ipHash,
-      })
-      .select("request_ref")
-      .single()
-
-    if (error || !data) throw error ?? new Error("Insert returned no row")
-
-    return NextResponse.json({ ok: true, duplicate: false, reference: data.request_ref }, { status: 201, headers: { "Cache-Control": "no-store" } })
+    return NextResponse.json(
+      { ok: true, duplicate: row.out_duplicate, reference: row.out_ref },
+      { status: row.out_duplicate ? 200 : 201, headers: { "Cache-Control": "no-store" } },
+    )
   } catch (err) {
     console.error("[consultations] submission failed:", err instanceof Error ? err.message : err)
     return fail(503, "db_error", "We could not save your request right now. Please try again, or call us directly.")

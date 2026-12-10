@@ -80,7 +80,7 @@ export const consultationInputSchema = z.object({
   requirements: optionalText(1500),
   privacyConsent: z.literal(true, { errorMap: () => ({ message: "You must agree to the privacy statement" }) }),
   source: z.enum(["website", "chatbot"]).default("website"),
-  idempotencyKey: z.string().uuid().optional(),
+  idempotencyKey: z.string().uuid(),
   website: z.string().max(0).optional(), // honeypot
 })
 
