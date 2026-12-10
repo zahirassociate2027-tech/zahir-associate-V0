@@ -19,7 +19,7 @@ type Props = {
   source: ConsultationSource
 }
 
-type Result = { reference: string; duplicate: boolean }
+type Result = { reference: string | null; duplicate: boolean }
 
 const fieldClass =
   "w-full rounded-xl border border-white/15 bg-slate-900/80 px-3.5 py-2.5 text-sm text-white placeholder:text-white/40 outline-none transition focus:border-teal-400 focus:ring-2 focus:ring-teal-400/30 aria-[invalid=true]:border-red-400"
@@ -88,8 +88,8 @@ export function ConsultationModal({ open, onOpenChange, initialService, source }
         body: JSON.stringify(payload),
       })
       const data = await res.json().catch(() => null)
-      if (res.ok && data?.ok && data.reference) {
-        setResult({ reference: data.reference, duplicate: Boolean(data.duplicate) })
+      if (res.ok && data?.ok) {
+        setResult({ reference: data.reference ?? null, duplicate: Boolean(data.duplicate) })
       } else if (res.status === 422 && data?.fieldErrors) {
         setErrors(data.fieldErrors)
       } else {
@@ -127,10 +127,12 @@ export function ConsultationModal({ open, onOpenChange, initialService, source }
                 We already have a recent request from you for this service, so no new request was created.
               </p>
             )}
-            <div className="rounded-xl border border-teal-400/40 bg-teal-500/10 px-5 py-3">
-              <p className="text-xs uppercase tracking-widest text-teal-200">Reference number</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-white">{result.reference}</p>
-            </div>
+            {result.reference && (
+              <div className="rounded-xl border border-teal-400/40 bg-teal-500/10 px-5 py-3">
+                <p className="text-xs uppercase tracking-widest text-teal-200">Reference number</p>
+                <p className="mt-1 font-mono text-xl font-semibold text-white">{result.reference}</p>
+              </div>
+            )}
             <button type="button" onClick={() => onOpenChange(false)} className="mt-2 rounded-full bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-500">
               Close
             </button>

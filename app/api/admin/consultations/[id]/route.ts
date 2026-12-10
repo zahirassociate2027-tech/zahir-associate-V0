@@ -74,6 +74,7 @@ export async function PATCH(request: Request, { params }: { params: { id: string
       p_actor_email: auth.admin.email,
     })
     if (error) {
+      if (error.code === "42501") return NextResponse.json({ error: "forbidden" }, { status: 403 })
       if (error.code === "P0002") return NextResponse.json({ error: "not_found" }, { status: 404 })
       throw error
     }

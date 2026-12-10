@@ -66,6 +66,14 @@ create table if not exists public.admin_users (
   created_at timestamptz not null default now()
 );
 
+-- Attempt log used for atomic, database-level rate limiting (hashed IPs only).
+create table if not exists public.consultation_rate_events (
+  id bigint generated always as identity primary key,
+  ip_hash text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists consultation_rate_events_idx on public.consultation_rate_events (ip_hash, created_at desc);
+
 create or replace function public.touch_consultation_updated_at()
 returns trigger language plpgsql set search_path = '' as $$
 begin
@@ -126,6 +134,7 @@ create or replace function public.submit_consultation_request(
 language plpgsql security definer set search_path = '' as $$
 declare
   v_ref text;
+  v_count integer;
 begin
   if p_idempotency_key is null or char_length(p_idempotency_key) < 16 then
     raise exception 'idempotency_key_required' using errcode = '22023';
@@ -137,6 +146,19 @@ begin
     return query select v_ref, true;
     return;
   end if;
+
+  -- Atomic rate limit: serialise per ip_hash, then count + record in one transaction.
+  if p_ip_hash is null or char_length(p_ip_hash) < 16 then
+    raise exception 'ip_hash_required' using errcode = '22023';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended('ratelimit:' || p_ip_hash, 0));
+  delete from public.consultation_rate_events where created_at < now() - interval '1 hour';
+  select count(*) into v_count from public.consultation_rate_events
+   where ip_hash = p_ip_hash and created_at > now() - interval '10 minutes';
+  if v_count >= 5 then
+    raise exception 'rate_limited' using errcode = 'RL001';
+  end if;
+  insert into public.consultation_rate_events (ip_hash) values (p_ip_hash);
 
   begin
     insert into public.consultation_requests (
@@ -154,19 +176,23 @@ begin
     -- Lost a race: either the same key or the same mobile+service within 24h.
     select r.request_ref into v_ref from public.consultation_requests r
      where r.idempotency_key = p_idempotency_key;
-    if not found then
-      select r.request_ref into v_ref from public.consultation_requests r
+    if found then
+      -- Same client retry: the key is a secret held only by the submitter, so its own reference is safe to return.
+      return query select v_ref, true;
+      return;
+    end if;
+    if exists (
+      select 1 from public.consultation_requests r
        where r.mobile_number = p_mobile_number
          and r.service = p_service
          and r.status <> 'Cancelled'
          and r.created_at > now() - interval '24 hours'
-       order by r.created_at desc limit 1;
+    ) then
+      -- Someone else's (or an earlier) request: never disclose its reference.
+      return query select null::text, true;
+      return;
     end if;
-    if not found then
-      raise;
-    end if;
-    return query select v_ref, true;
-    return;
+    raise;
   end;
 end;
 $$;
@@ -184,7 +210,15 @@ language plpgsql security definer set search_path = '' as $$
 declare
   v_old public.consultation_requests;
   v_new public.consultation_requests;
+  v_email text;
 begin
+  -- Defence in depth: the function itself verifies the actor is an ACTIVE admin.
+  select a.email into v_email from public.admin_users a
+   where a.user_id = p_actor and a.is_active = true;
+  if not found then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+
   select * into v_old from public.consultation_requests where id = p_id for update;
   if not found then
     raise exception 'not_found' using errcode = 'P0002';
@@ -199,7 +233,7 @@ begin
 
   if p_status is not null and p_status <> v_old.status then
     insert into public.consultation_status_history (request_id, from_status, to_status, changed_by, changed_by_email)
-    values (p_id, v_old.status, p_status, p_actor, p_actor_email);
+    values (p_id, v_old.status, p_status, p_actor, v_email);
   end if;
 
   return v_new;
@@ -209,6 +243,8 @@ $$;
 alter table public.consultation_requests enable row level security;
 alter table public.consultation_status_history enable row level security;
 alter table public.admin_users enable row level security;
+alter table public.consultation_rate_events enable row level security;
+revoke all on public.consultation_rate_events from anon, authenticated;
 
 revoke all on public.consultation_requests from anon, authenticated;
 revoke all on public.consultation_status_history from anon, authenticated;

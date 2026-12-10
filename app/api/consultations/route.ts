@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { consultationInputSchema } from "@/lib/consultation/schema"
-import { hashIp, memoryRateLimited, MAX_PER_WINDOW, windowStartIso } from "@/lib/consultation/rate-limit"
+import { hashIp, memoryRateLimited } from "@/lib/consultation/rate-limit"
 import { createServiceClient } from "@/lib/supabase/admin"
 
 export const runtime = "nodejs"
@@ -52,16 +52,6 @@ export async function POST(request: Request) {
   try {
     const db = createServiceClient()
 
-    const { count, error: countError } = await db
-      .from("consultation_requests")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_hash", ipHash)
-      .gte("created_at", windowStartIso())
-    if (countError) throw countError
-    if ((count ?? 0) >= MAX_PER_WINDOW) {
-      return fail(429, "rate_limited", "Too many requests. Please wait a few minutes and try again.")
-    }
-
     const { data, error } = await db.rpc("submit_consultation_request", {
       p_idempotency_key: input.idempotencyKey,
       p_full_name: input.fullName,
@@ -78,11 +68,14 @@ export async function POST(request: Request) {
       p_ip_hash: ipHash,
     })
 
+    if (error?.code === "RL001") {
+      return fail(429, "rate_limited", "Too many requests. Please wait a few minutes and try again.")
+    }
     const row = Array.isArray(data) ? data[0] : data
     if (error || !row) throw error ?? new Error("RPC returned no row")
 
     return NextResponse.json(
-      { ok: true, duplicate: row.out_duplicate, reference: row.out_ref },
+      { ok: true, duplicate: row.out_duplicate, reference: row.out_ref ?? null },
       { status: row.out_duplicate ? 200 : 201, headers: { "Cache-Control": "no-store" } },
     )
   } catch (err) {
