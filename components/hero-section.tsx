@@ -1,5 +1,6 @@
 import Link from "next/link"
 import RotatingText from "./RotatingText"
+import { ConsultationButton } from "@/components/consultation/consultation-button"
 
 const serviceCategories = ["Tax", "VAT", "Accounting", "RJSC"]
 
@@ -40,13 +41,10 @@ export function HeroSection() {
         <p className="mb-9 text-sm text-white/55 animate-fade-in-subheading">Proprietor: Md. Zahirul Islam</p>
 
         <div className="mb-14 flex flex-col items-center justify-center gap-4 sm:flex-row animate-fade-in-buttons">
-          <Link
-            href="#contact"
-            className="group inline-flex items-center rounded-full bg-teal-600 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-teal-500 hover:shadow-teal-900/40"
-          >
+          <ConsultationButton className="group inline-flex items-center rounded-full bg-teal-600 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-teal-500 hover:shadow-teal-900/40">
             Get Consultation
             <span aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-1">→</span>
-          </Link>
+          </ConsultationButton>
           <Link
             href="#tax"
             className="group inline-flex items-center rounded-full border border-white/25 bg-white/5 px-8 py-4 text-base font-medium text-white transition-all duration-300 hover:scale-105 hover:bg-white/10"
