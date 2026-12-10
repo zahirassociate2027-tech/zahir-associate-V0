@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Link from "next/link"
+import { ConsultationButton } from "@/components/consultation/consultation-button"
 import { ArrowRight } from "lucide-react"
 
 export function CTASection() {
@@ -29,13 +29,10 @@ export function CTASection() {
           <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             Speak with Md. Zahirul Islam about the accounting, tax, VAT or RJSC support your business needs.
           </p>
-          <Link
-            href="#contact-details"
-            className="group inline-flex items-center rounded-full bg-teal-600 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-teal-500"
-          >
+          <ConsultationButton className="group inline-flex items-center rounded-full bg-teal-600 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-teal-500">
             Get Consultation
             <ArrowRight aria-hidden="true" className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
-          </Link>
+          </ConsultationButton>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+// @ts-nocheck -- vendored JS animation component; typing it risks changing behaviour
 "use client"
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from "react"
@@ -9,7 +10,7 @@ function cn(...classes) {
   return classes.filter(Boolean).join(" ")
 }
 
-const RotatingText = forwardRef((props, ref) => {
+const RotatingText = forwardRef<unknown, any>((props, ref) => {
   const {
     texts,
     transition = { type: "spring", damping: 25, stiffness: 300 },

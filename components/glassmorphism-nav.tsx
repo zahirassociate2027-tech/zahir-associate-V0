@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react"
 import Link from "next/link"
+import { ConsultationButton } from "@/components/consultation/consultation-button"
 
 const serviceLinks = [
   { name: "Tax Compliance", href: "#tax" },
@@ -86,9 +87,9 @@ export function GlassmorphismNav() {
               ))}
             </div>
 
-            <Link href="#contact" onClick={(event) => { event.preventDefault(); scrollToSection("#contact") }} className="hidden shrink-0 items-center rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition-all hover:scale-105 hover:bg-teal-50 lg:inline-flex">
-              Get Consultation <ArrowRight aria-hidden="true" className="ml-1.5 size-4" />
-            </Link>
+<ConsultationButton className="hidden shrink-0 items-center rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition-all hover:scale-105 hover:bg-teal-50 lg:inline-flex">
+ Get Consultation <ArrowRight aria-hidden="true" className="ml-1.5 size-4" />
+ </ConsultationButton>
 
             <button type="button" onClick={() => setIsOpen((open) => !open)} aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isOpen} className="flex size-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden">
               {isOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
@@ -102,9 +103,9 @@ export function GlassmorphismNav() {
             <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-teal-200">Services</p>
             {serviceLinks.map((item) => <button key={item.name} onClick={() => scrollToSection(item.href)} tabIndex={isOpen ? 0 : -1} className="rounded-xl px-3 py-2.5 pl-5 text-left text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-teal-200">{item.name}</button>)}
             {navigation.slice(1).map((item) => <button key={item.name} onClick={() => scrollToSection(item.href)} tabIndex={isOpen ? 0 : -1} className="rounded-xl px-3 py-2.5 text-left text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-teal-200">{item.name}</button>)}
-            <Link href="#contact" onClick={(event) => { event.preventDefault(); scrollToSection("#contact") }} tabIndex={isOpen ? 0 : -1} className="mt-1 inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950">
-              Get Consultation <ArrowRight aria-hidden="true" className="ml-2 size-4" />
-            </Link>
+<ConsultationButton tabIndex={isOpen ? 0 : -1} className="mt-1 inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950">
+ Get Consultation <ArrowRight aria-hidden="true" className="ml-2 size-4" />
+ </ConsultationButton>
           </div>
         </div>
       </div>
