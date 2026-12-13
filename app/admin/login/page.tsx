@@ -13,18 +13,23 @@ export default function AdminLoginPage() {
     event.preventDefault()
     setBusy(true)
     setError(null)
-    const form = new FormData(event.currentTarget)
-    const { error: signInError } = await createClient().auth.signInWithPassword({
-      email: String(form.get("email") ?? ""),
-      password: String(form.get("password") ?? ""),
-    })
-    setBusy(false)
-    if (signInError) {
-      setError("Sign in failed. Check your credentials, or confirm your email if you have not yet.")
-      return
+    try {
+      const form = new FormData(event.currentTarget)
+      const { error: signInError } = await createClient().auth.signInWithPassword({
+        email: String(form.get("email") ?? ""),
+        password: String(form.get("password") ?? ""),
+      })
+      if (signInError) {
+        setError("Sign in failed. Check your credentials, or confirm your email if you have not yet.")
+        return
+      }
+      router.replace("/admin")
+      router.refresh()
+    } catch {
+      setError("Authentication service is not configured yet.")
+    } finally {
+      setBusy(false)
     }
-    router.replace("/admin")
-    router.refresh()
   }
 
   const field =

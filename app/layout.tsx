@@ -5,7 +5,6 @@ import "./globals.css"
 import { PageTransition } from "@/components/page-transition"
 import { NavigationTransition } from "@/components/navigation-transition"
 import { ConsultationProvider } from "@/components/consultation/consultation-provider"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Dancing_Script, Caveat } from "next/font/google"
 
 const dancingScript = Dancing_Script({
@@ -41,7 +40,6 @@ export default function RootLayout({
             <PageTransition>{children}</PageTransition>
           </ConsultationProvider>
         </Suspense>
-        <SpeedInsights />
       </body>
     </html>
   )
