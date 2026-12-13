@@ -1,11 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 
 export default function AdminLoginPage() {
-  const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -13,6 +11,7 @@ export default function AdminLoginPage() {
     event.preventDefault()
     setBusy(true)
     setError(null)
+    let redirected = false
     try {
       const form = new FormData(event.currentTarget)
       const { error: signInError } = await createClient().auth.signInWithPassword({
@@ -23,12 +22,12 @@ export default function AdminLoginPage() {
         setError("Sign in failed. Check your credentials, or confirm your email if you have not yet.")
         return
       }
-      router.replace("/admin")
-      router.refresh()
+      redirected = true
+      window.location.assign("/admin")
     } catch {
       setError("Authentication service is not configured yet.")
     } finally {
-      setBusy(false)
+      if (!redirected) setBusy(false)
     }
   }
 

@@ -19,5 +19,11 @@ export default async function AdminPage() {
       </main>
     )
   }
-  return <AdminDashboard adminEmail={auth.admin.email} />
+  return (
+    <AdminDashboard
+      adminEmail={auth.admin.email}
+      adminName={auth.admin.name}
+      adminRole={auth.admin.role}
+    />
+  )
 }
