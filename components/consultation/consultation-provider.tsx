@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 import { ConsultationModal } from "@/components/consultation/consultation-modal"
+import { SupportChatWidget } from "@/components/chat/support-chat-widget"
 import type { ConsultationService, ConsultationSource } from "@/lib/consultation/schema"
 
 export type OpenConsultationOptions = { service?: ConsultationService; source?: ConsultationSource }
@@ -40,6 +41,7 @@ export function ConsultationProvider({ children }: { children: React.ReactNode }
   return (
     <ConsultationContext.Provider value={value}>
       {children}
+      <SupportChatWidget />
       <ConsultationModal key={session} open={open} onOpenChange={setOpen} initialService={options.service} source={options.source ?? "website"} />
     </ConsultationContext.Provider>
   )
