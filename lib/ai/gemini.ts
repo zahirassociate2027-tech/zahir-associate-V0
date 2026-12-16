@@ -5,11 +5,14 @@ import { GoogleGenAI } from "@google/genai"
 let cachedClient: GoogleGenAI | null = null
 let cachedKey: string | undefined
 
-function readServerGeminiApiKey(): string | undefined {
-  const readEnv = () =>
-    process.env["GEMINI_API_KEY"] ||
-    process.env["GOOGLE_API_KEY"] ||
-    process.env["GOOGLE_GENERATIVE_AI_API_KEY"]
+function readTrimmedEnv(keys: readonly string[]): string | undefined {
+  const readEnv = () => {
+    for (const key of keys) {
+      const value = process.env[key]
+      if (value && value.trim()) return value
+    }
+    return undefined
+  }
 
   let raw = readEnv()
   if (!raw) {
@@ -23,6 +26,18 @@ function readServerGeminiApiKey(): string | undefined {
 
   const cleaned = raw?.trim().replace(/^["']|["']$/g, "").trim()
   return cleaned || undefined
+}
+
+export function readServerGeminiApiKey(): string | undefined {
+  return readTrimmedEnv([
+    "GEMINI_API_KEY",
+    "GOOGLE_API_KEY",
+    "GOOGLE_GENERATIVE_AI_API_KEY",
+  ])
+}
+
+export function readServerGroqApiKey(): string | undefined {
+  return readTrimmedEnv(["GROQ_API_KEY"])
 }
 
 export function getGeminiClient(): GoogleGenAI | null {

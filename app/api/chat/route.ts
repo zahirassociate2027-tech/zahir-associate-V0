@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
-import { getGeminiClient } from "@/lib/ai/gemini"
-import { ZA_CHAT_SYSTEM_INSTRUCTION } from "@/lib/ai/za-knowledge-base"
+import { getGeminiClient, readServerGroqApiKey } from "@/lib/ai/gemini"
+import { buildRagSystemInstruction } from "@/lib/ai/knowledge"
+import { retrieveKnowledgeChunks, type ChatTurn } from "@/lib/ai/rag-memory"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-const CHAT_MODEL = "gemini-4-hydrogen"
+const GEMINI_CHAT_MODEL = "gemini-4-hydrogen"
+const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+const GROQ_CHAT_MODEL = "llama-3.3-70b-versatile"
 const RATE_LIMIT_WINDOW_MS = 60_000
 const RATE_LIMIT_MAX_REQUESTS = 20
 
@@ -64,53 +67,112 @@ function getHttpStatus(error: unknown): number | undefined {
   return undefined
 }
 
-async function createInteractionWithRetry(
+function normalizeConversationTurns(messages: ChatTurn[]): ChatTurn[] {
+  const turns: ChatTurn[] = []
+
+  for (const msg of messages) {
+    const content = msg.content.trim()
+    if (!content) continue
+    if (turns.length === 0 && msg.role === "assistant") continue
+
+    const prev = turns[turns.length - 1]
+    if (prev && prev.role === msg.role) {
+      prev.content = `${prev.content}\n\n${content}`
+    } else {
+      turns.push({ role: msg.role, content })
+    }
+  }
+
+  return turns
+}
+
+function toGeminiSteps(
+  turns: ChatTurn[],
+): Array<{ type: "user_input" | "model_output"; content: Array<{ type: "text"; text: string }> }> {
+  return turns.map((turn) => ({
+    type: turn.role === "user" ? "user_input" : "model_output",
+    content: [{ type: "text", text: turn.content }],
+  }))
+}
+
+async function callGeminiWithRetry(
   ai: NonNullable<ReturnType<typeof getGeminiClient>>,
-  input: Array<{ type: "user_input" | "model_output"; content: Array<{ type: "text"; text: string }> }>,
-) {
-  const maxAttempts = 3
-  let lastError: unknown
+  turns: ChatTurn[],
+  systemInstruction: string,
+): Promise<string | null> {
+  const input = toGeminiSteps(turns)
+  const maxAttempts = 2
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
-      return await ai.interactions.create({
-        model: CHAT_MODEL,
+      const interaction = await ai.interactions.create({
+        model: GEMINI_CHAT_MODEL,
         input,
-        system_instruction: ZA_CHAT_SYSTEM_INSTRUCTION,
+        system_instruction: systemInstruction,
         generation_config: { thinking_level: "low" },
         store: false,
       })
+      const reply = interaction.output_text?.trim()
+      if (reply) return reply
+      throw new Error("Empty Gemini response")
     } catch (error) {
-      lastError = error
       const status = getHttpStatus(error)
       const isTransient = status === 429 || (status !== undefined && status >= 500)
-      if (!isTransient || attempt === maxAttempts) break
-      await new Promise((resolve) => setTimeout(resolve, 350 * 2 ** (attempt - 1)))
+      if (!isTransient || attempt === maxAttempts) {
+        throw error
+      }
+      await new Promise((resolve) => setTimeout(resolve, 350 * attempt))
     }
   }
 
-  throw lastError
+  return null
 }
 
-function normalizeConversationSteps(
-  messages: Array<{ role: "user" | "assistant"; content: string }>,
-): Array<{ type: "user_input" | "model_output"; content: Array<{ type: "text"; text: string }> }> {
-  const steps: Array<{ type: "user_input" | "model_output"; content: Array<{ type: "text"; text: string }> }> = []
+async function callGroqWithRetry(
+  groqApiKey: string,
+  turns: ChatTurn[],
+  systemInstruction: string,
+): Promise<string | null> {
+  const model = process.env["GROQ_MODEL"]?.trim() || GROQ_CHAT_MODEL
+  const maxAttempts = 2
 
-  for (const msg of messages) {
-    const stepType = msg.role === "user" ? "user_input" : "model_output"
-    if (steps.length === 0 && stepType === "model_output") continue
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const response = await fetch(GROQ_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${groqApiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages: [{ role: "system", content: systemInstruction }, ...turns],
+        temperature: 0.2,
+        max_tokens: 700,
+      }),
+      signal: AbortSignal.timeout(15_000),
+    })
 
-    const prev = steps[steps.length - 1]
-    if (prev && prev.type === stepType) {
-      const prevText = prev.content[0]?.text ?? ""
-      prev.content = [{ type: "text", text: prevText ? `${prevText}\n\n${msg.content}` : msg.content }]
-    } else {
-      steps.push({ type: stepType, content: [{ type: "text", text: msg.content }] })
+    if (response.ok) {
+      const payload = (await response.json().catch(() => ({}))) as {
+        choices?: Array<{ message?: { content?: string | null } }>
+      }
+      const reply = payload.choices?.[0]?.message?.content?.trim()
+      if (reply) return reply
+      throw new Error("Empty Groq response")
     }
+
+    const isTransient = response.status === 429 || response.status >= 500
+    if (!isTransient || attempt === maxAttempts) {
+      const err = new Error(`Groq request failed with status ${response.status}`) as Error & {
+        status?: number
+      }
+      err.status = response.status
+      throw err
+    }
+    await new Promise((resolve) => setTimeout(resolve, 350 * attempt))
   }
 
-  return steps
+  return null
 }
 
 export async function POST(request: Request) {
@@ -136,44 +198,56 @@ export async function POST(request: Request) {
     )
   }
 
+  const turns = normalizeConversationTurns(parsed.data.messages)
+  if (turns.length === 0) {
+    return NextResponse.json({ error: "At least one user message is required." }, { status: 400 })
+  }
+
   const ai = getGeminiClient()
-  if (!ai) {
+  const groqApiKey = readServerGroqApiKey()
+
+  if (!ai && !groqApiKey) {
     return NextResponse.json(
       { error: "Chat assistant is not configured right now. Please use Get Consultation to reach our office." },
       { status: 503, headers: { "Cache-Control": "no-store" } },
     )
   }
 
-  const input = normalizeConversationSteps(parsed.data.messages)
+  const { chunks } = retrieveKnowledgeChunks(turns, 5)
+  const systemInstruction = buildRagSystemInstruction(chunks)
 
-  try {
-    const interaction = await createInteractionWithRetry(ai, input)
-    const reply = interaction.output_text?.trim()
-    if (!reply) {
-      return NextResponse.json(
-        { error: "Unable to generate a response right now. Please try again." },
-        { status: 502, headers: { "Cache-Control": "no-store" } },
-      )
+  // 1. Primary provider: Gemini
+  if (ai) {
+    try {
+      const geminiReply = await callGeminiWithRetry(ai, turns, systemInstruction)
+      if (geminiReply) {
+        return NextResponse.json(
+          { reply: geminiReply, provider: "gemini" },
+          { headers: { "Cache-Control": "no-store" } },
+        )
+      }
+    } catch {
+      // Fall through automatically to Groq fallback when configured.
     }
-
-    return NextResponse.json({ reply }, { headers: { "Cache-Control": "no-store" } })
-  } catch (error) {
-    const status = getHttpStatus(error)
-    if (status === 429) {
-      return NextResponse.json(
-        { error: "Our support assistant is busy right now. Please try again shortly." },
-        { status: 429, headers: { "Cache-Control": "no-store" } },
-      )
-    }
-    if (status === 400 || status === 401 || status === 403) {
-      return NextResponse.json(
-        { error: "Chat assistant is temporarily unavailable. Please use Get Consultation to contact our office." },
-        { status: 502, headers: { "Cache-Control": "no-store" } },
-      )
-    }
-    return NextResponse.json(
-      { error: "Unable to connect to the support assistant right now. Please try again." },
-      { status: 502, headers: { "Cache-Control": "no-store" } },
-    )
   }
+
+  // 2. Automatic fallback provider: Groq
+  if (groqApiKey) {
+    try {
+      const groqReply = await callGroqWithRetry(groqApiKey, turns, systemInstruction)
+      if (groqReply) {
+        return NextResponse.json(
+          { reply: groqReply, provider: "groq" },
+          { headers: { "Cache-Control": "no-store" } },
+        )
+      }
+    } catch {
+      // Both Gemini and Groq failed.
+    }
+  }
+
+  return NextResponse.json(
+    { error: "Chat assistant is temporarily unavailable. Please try again or use Get Consultation to reach our office." },
+    { status: 503, headers: { "Cache-Control": "no-store" } },
+  )
 }

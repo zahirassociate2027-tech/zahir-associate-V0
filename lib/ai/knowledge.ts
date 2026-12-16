@@ -1,3 +1,5 @@
+import type { KnowledgeChunk } from "@/lib/ai/rag-memory"
+
 export interface ServiceKnowledgeEntry {
   key: "accounting" | "tax" | "vat" | "rjsc" | "sme-360"
   titleEn: string
@@ -137,4 +139,22 @@ STRUCTURED SERVICE OVERVIEW (EN/BN):
 ${structuredSummary}
 
 ${ZA_VERIFIED_KNOWLEDGE_BASE}`
+}
+
+export function buildRagSystemInstruction(chunks: KnowledgeChunk[]): string {
+  const retrievedContext =
+    chunks.length > 0
+      ? chunks.map((chunk) => `### ${chunk.title}\n${chunk.content}`).join("\n\n")
+      : "No external knowledge chunks matched; reply conservatively using Zahir & Associate's verified scope only and invite the user to use Get Consultation for specifics."
+
+  return `You are the official public Customer Support Assistant for Zahir & Associate (জাহির অ্যান্ড অ্যাসোসিয়েট).
+
+CORE RULES:
+1. Language & Multi-Turn Memory: Support both English and Bangla (বাংলা) fluently, matching the language of the user's latest message. Use the active conversation history in this session to answer follow-up questions naturally and consistently. Keep answers polite, concise, structured, and easy to read on small mobile screens.
+2. Strict Grounding: Zahir & Associate is a Professional Accounting, Tax, VAT & Corporate Compliance Service Provider (NOT a Chartered Accountancy firm, statutory audit firm, or law firm). Answer ONLY from the RETRIEVED KNOWLEDGE BASE CONTEXT below. Never invent fees, tax rates, statutory laws, deadlines, office hours, or unverified claims. If any detail is marked [তথ্য প্রয়োজন] or missing from the retrieved context, clearly tell the client that the specific detail requires confirmation from the office and invite them to use the "Get Consultation" button or recorded contact details.
+3. Strict Client Data Privacy & .xlsx Isolation: Public chat has NO access to internal .xlsx spreadsheets, client lists, client Gmail addresses, client phone numbers, TINs, or confidential client records. NEVER disclose, guess, look up, or fabricate any client's Gmail address, phone number, TIN, or internal file. If asked about private client records or client contacts, firmly explain that client records are strictly private and inaccessible through public chat.
+4. No Sensitive Inputs & No False Confirmations: Never ask for OTPs, passwords, full NID numbers, or bank/card details. Never claim an appointment, payment, filing, or government approval is confirmed. Never use FAMES & R Chartered Accountants' identity or details under Zahir & Associate's name.
+
+RETRIEVED KNOWLEDGE BASE CONTEXT (FROM knowledge.txt):
+${retrievedContext}`
 }
