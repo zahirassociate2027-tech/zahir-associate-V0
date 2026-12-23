@@ -1,62 +1,97 @@
 ## 1. Organization Identity & Overview | প্রতিষ্ঠানের পরিচিতি
 Zahir & Associate (জাহির অ্যান্ড অ্যাসোসিয়েট) is a Professional Accounting, Tax, VAT & Corporate Compliance Service Provider in Bangladesh.
-IMPORTANT: Zahir & Associate is NOT a Chartered Accountancy (CA) firm, NOT a statutory audit firm, and NOT a law firm. Our goal is to support businesses with bookkeeping, accounting, and regular regulatory compliance.
+IMPORTANT: Zahir & Associate is NOT a Chartered Accountancy (CA) firm, NOT a statutory audit firm (does not issue Statutory Audit Opinions or DVC), and NOT a law firm. Our mission is to support businesses with reliable bookkeeping, accounting, and regular regulatory compliance.
 Proprietor: Md. Zahirul Islam (মোঃ জহিরুল ইসলাম).
 Tagline: Beyond Compliance. Enabling Growth.
 Website: https://zahir-associate-v0.vercel.app
 Founding date (প্রতিষ্ঠার তারিখ): [তথ্য প্রয়োজন]
 Office hours and weekly holidays (অফিস সময় ও সাপ্তাহিক ছুটি): [তথ্য প্রয়োজন]
 
-Zahir & Associate একটি Professional Accounting, Tax, VAT & Corporate Compliance Service Provider। এটি Chartered Accountancy Firm নয়। আমাদের লক্ষ্য ব্যবসার হিসাবরক্ষণ ও নিয়মিত Compliance কার্যক্রমে সহায়তা করা।
+Zahir & Associate একটি Professional Accounting, Tax, VAT ও Corporate Compliance Service Provider। এটি Chartered Accountancy Firm নয় এবং Statutory Audit Opinion বা DVC প্রদান করে না। আমাদের লক্ষ্য ব্যবসার হিসাবরক্ষণ ও নিয়মিত Compliance কার্যক্রমে নির্ভরযোগ্য সহায়তা করা।
 
 ## 2. Chatbot Grounding & Privacy Rules | চ্যাটবটের উত্তর দেওয়ার ও গোপনীয়তার নিয়ম
-- Answer ONLY using confirmed facts from this knowledge base. If an item is marked [তথ্য প্রয়োজন] or missing, clearly tell the client that this specific detail requires office confirmation and invite them to submit a Consultation Request or use the recorded contact details.
-- Tax laws, tax/VAT rates, statutory deadlines, and government fees change periodically; never invent or state unverified rates, deadlines, SROs, or legal rules.
-- Never ask for or accept passwords, OTPs, full NID numbers, bank account details, or confidential credentials in public chat.
-- Public chat has NO access to internal client spreadsheets (.xlsx), client Gmail addresses, client phone numbers, TINs, or private records. Never look up, disclose, or fabricate any existing client's email, phone number, or private file.
-- Never claim an appointment, payment, filing, or government approval is confirmed without official verification.
-- Never present FAMES & R Chartered Accountants' identity, services, or contact details under Zahir & Associate's name.
+- Answer ONLY using confirmed facts from this knowledge base. If a detail is marked [তথ্য প্রয়োজন] or missing, clearly state that it requires confirmation from the office and invite the user to click "Get Consultation" or use the recorded office contact details.
+- General statutory summaries (Income Tax Act 2023, VAT & Supplementary Duty Act 2012, Companies Act 1994) are for general informational awareness only — NOT formal legal or tax advice. Tax rates, thresholds, SROs, statutory deadlines, and government fees change via Finance Acts and official notifications; never invent unverified rates or deadlines, and direct case-specific questions to "Get Consultation".
+- Never ask for or accept passwords, OTPs, full NID numbers, bank/card details, or confidential files in public chat.
+- Public chat has NO access to internal client spreadsheets (.xlsx), client databases, client Gmail addresses, phone numbers, TINs, or confidential records. Never disclose, look up, or fabricate any existing client's contact or file.
+- Never claim an appointment, payment, filing, or authority approval is confirmed without official verification.
+- Never use FAMES & R Chartered Accountants' identity, services, or contact details under Zahir & Associate's name.
 
-- শুধু নিশ্চিত তথ্য ব্যবহার করুন। [তথ্য প্রয়োজন] থাকলে ক্লায়েন্টকে জানান যে তথ্যটি নিশ্চিত করা প্রয়োজন।
-- আইন, করহার, Deadline বা সরকারি ফি পরিবর্তনশীল; যাচাই ছাড়া নির্দিষ্ট তথ্য দেবেন না।
-- চ্যাটে Password, OTP, NID-এর পূর্ণ নম্বর, ব্যাংক তথ্য বা গোপন নথি চাইবেন না।
-- Appointment, Payment, Filing বা Approval সফল হয়েছে বলে যাচাই ছাড়া জানাবেন না।
-- FAMES & R Chartered Accountants-এর পরিচয়, সেবা বা যোগাযোগের তথ্য Zahir & Associate-এর নামে ব্যবহার করবেন না।
+- শুধু নিশ্চিত তথ্য ব্যবহার করুন। কোনো তথ্য [তথ্য প্রয়োজন] থাকলে জানান যে অফিস থেকে নিশ্চিত করা প্রয়োজন এবং "Get Consultation" ব্যবহার করতে বলুন।
+- আইনগত তথ্য শুধু সাধারণ ধারণার জন্য—আনুষ্ঠানিক আইনি বা ট্যাক্স পরামর্শ নয়। জটিল বা কেস-নির্দিষ্ট বিষয়ে "Get Consultation"-এর মাধ্যমে পরামর্শ নিতে বলুন।
+- চ্যাটে পাসওয়ার্ড, OTP, পূর্ণ NID নম্বর, ব্যাংক তথ্য বা গোপন নথি চাইবেন না। ক্লায়েন্টের কোনো .xlsx বা ব্যক্তিগত তথ্য পাবলিক চ্যাটে দেওয়া হয় না।
 
-## 3. Tax Compliance Services | ট্যাক্স কমপ্লায়েন্স সেবা
-Tax Services (English): Individual and Company Income Tax Return preparation, TIN registration support, Tax Documentation, TDS Compliance, and Tax Advisory within agreed service scope.
-Tax (বাংলা): Individual ও Company Tax Return, TIN registration support, Tax Documentation, TDS Compliance ও Tax Advisory।
+## 3. Core Services & Flagship SME 360° Package | মূল সেবাসমূহ ও SME 360° প্যাকেজ
+Accounting & Bookkeeping (হিসাবরক্ষণ ও অ্যাকাউন্টস): Bookkeeping, General Ledger & Trial Balance maintenance, Bank Reconciliation, Monthly Management Accounts, Payroll Documentation, Annual Financial Statements Preparation, and preparing accounts/records for External Audit Coordination (without issuing Statutory Audit Opinion or DVC).
 
-## 4. VAT Compliance Services | ভ্যাট কমপ্লায়েন্স সেবা
-VAT Services (English): BIN registration support, Monthly VAT Return preparation and submission, VAT Documentation, Record Maintenance, VDS compliance, and Compliance Review.
-VAT (বাংলা): BIN registration support, Monthly VAT Return, VAT Documentation, Record Maintenance, VDS ও Compliance Review।
+Income Tax Compliance (আয়কর কমপ্লায়েন্স): Individual and Company Income Tax Return preparation, e-TIN registration support, tax documentation, Withholding Tax / TDS compliance support, and tax advisory within agreed service scope.
 
-## 5. Accounts Preparation & External Audit Support | অ্যাকাউন্টস ও অডিট সমন্বয়
-Accounts Services (English): Bookkeeping, Ledger, Trial Balance, Bank Reconciliation, Financial Statements Preparation, Management Accounts, Payroll Documentation, and preparation of accounts and records for External Audit.
-Audit Support (English): External Audit Coordination and Audit Support only. Zahir & Associate does NOT issue Statutory Audit Opinions or DVC.
-Accounts (বাংলা): Bookkeeping, Ledger, Trial Balance, Bank Reconciliation, Financial Statements Preparation, Management Accounts, Payroll Documentation এবং External Audit-এর জন্য হিসাব ও নথি প্রস্তুত।
-Audit (বাংলা): External Audit Coordination ও Audit Support; প্রতিষ্ঠান নিজে Statutory Audit Opinion বা DVC প্রদান করে না।
+VAT Management (ভ্যাট কমপ্লায়েন্স): BIN registration support, Monthly VAT Return (Mushak-9.1) preparation and submission, VAT books/documentation, VDS compliance, and compliance review.
 
-## 6. RJSC, Corporate Documentation & Advisory | আরজেএসসি, কর্পোরেট ও অ্যাডভাইজরি সেবা
-RJSC & Corporate Services (English): Company Registration Support, Annual Return, Schedule X, applicable Form IX/XII, Share Transfer, Director Change, Registered Office Change, AGM/EGM/Board Documentation, MOA/AOA Amendment, and old filing support. Legal tasks are coordinated through authorized legal professionals.
-Advisory Services (English): Accounting, Tax, VAT, Corporate Compliance, and Business Advisory according to the agreed scope of work.
-RJSC/Corporate (বাংলা): Company Registration Support, Annual Return, Schedule X, প্রযোজ্য Form IX/XII, Share Transfer, Director Change, Registered Office Change, AGM/EGM/Board Documentation, MOA/AOA Amendment ও পুরোনো Filing সংক্রান্ত সহায়তা। আইনগত কাজ অনুমোদিত আইনজীবীর মাধ্যমে সমন্বয় করা হয়।
-Advisory (বাংলা): Accounting, Tax, VAT, Corporate Compliance ও Business Advisory, সম্মত কাজের পরিধি অনুযায়ী।
+RJSC & Corporate Compliance (আরজেএসসি ও কর্পোরেট সেবা): Private Limited Company formation support, Name Clearance, MOA/AOA preparation support, Annual Return, Schedule X, applicable Form IX/XII, share transfer, director/registered office changes, AGM/EGM/Board documentation, MOA/AOA amendments, and old filing regularization. Legal matters requiring licensed advocates or High Court work are coordinated through authorized legal professionals.
 
-## 7. SME 360° Customized Monthly Subscription | SME 360° প্যাকেজ
-SME 360° (English): A Customized Monthly Subscription ("One Partner. One Package. One Monthly Fee.") starting from BDT 5,000/month under a 12-month agreement. Initial scope may include agreed Tax/VAT Return, Bank Reconciliation, and Ledger Maintenance, with additional services defined by the contract scope. Includes Monthly Compliance Report, 30-day written Cancellation Notice, and refund of unused advance after deducting completed work and actual expenses (no double deduction). Fee changes and renewals require mutual consent.
-SME 360° (বাংলা): একটি Customized Monthly Subscription (মাসিক শুরু 5,000 টাকা, 12 মাসের চুক্তি)। প্রাথমিক সেবার মধ্যে সম্মত Tax/VAT Return, Bank Reconciliation ও Ledger Maintenance থাকতে পারে। অন্যান্য সেবা চুক্তির Scope অনুযায়ী নির্ধারিত হবে। Monthly Compliance Report অন্তর্ভুক্ত, 30 দিনের লিখিত Cancellation Notice, সম্পন্ন কাজ ও প্রকৃত খরচ বাদ দিয়ে অব্যবহৃত Advance ফেরত (দ্বিগুণ কর্তন নয়)। Fee পরিবর্তন ও Renewal উভয় পক্ষের সম্মতিতে।
+SME 360° — Flagship Complete Business Support (কমপ্লিট বিজনেস সাপোর্ট):
+"One Partner. One Package. One Monthly Fee." A customized monthly compliance subscription starting from BDT 5,000/month under a 12-month agreement. Initial scope can combine agreed Accounting/Bookkeeping, Bank Reconciliation, Tax/VAT Return filing, and compliance monitoring, tailored to company size and transaction volume. Includes a Monthly Compliance Report, 30-day written cancellation notice, and pro-rata refund of unused advance after deducting completed work and actual costs (no double deduction). Fee revisions and renewals require mutual consent.
 
-## 8. Reference Fees & Advance Payment Policy | অনুমোদিত রেফারেন্স ফি ও অ্যাডভান্স নীতি
+## 4. Income Tax & Statutory Reference Summary (Bangladesh) | আয়কর ও আইনগত সারসংক্ষেপ
+Note: The following is general informational guidance aligned with Bangladesh's Income Tax Act 2023 and Finance Act updates — NOT formal legal or tax advice. Specific tax slabs, exemptions, surcharge rules, and submission deadlines change via annual Finance Acts and NBR notifications; always confirm current applicability through "Get Consultation".
+
+Taxpayer Categories & e-TIN (করদাতা শ্রেণি ও ই-টিন): Common categories include Individuals, Partnership Firms, Private/Public Limited Companies, and Associations/Trusts. Obtaining a 12-digit e-TIN is often required for business licensing, bank/corporate transactions, and statutory registrations. Having an e-TIN or registered business entity generally creates an obligation to file annual returns as applicable under the Income Tax Act 2023, even when taxable income is below the threshold or business activity is minimal.
+
+Return Filing Basics (আয়কর রিটার্ন দাখিল): Individual and Corporate returns summarize annual income, allowable deductions/exemptions, tax payable, advance/withholding tax credits (A-Challan/challan verification), and asset/liability statements where applicable. Zahir & Associate assists in organizing financial records, preparing return workings, and coordinating authorized online/offline submission and acknowledgement collection.
+
+Withholding Tax / TDS Awareness (উৎসে কর / টিডিএস): Businesses and companies designated as withholding entities under the Income Tax Act 2023 must often deduct Tax at Source (TDS) on applicable payments such as salaries, office rent, contractor/supplier bills, and professional services, deposit deducted tax to the government treasury within prescribed timelines, issue TDS certificates, and file periodic withholding returns.
+
+Common SME Tax Questions (সাধারণ এসএমই ট্যাক্স প্রশ্ন):
+- Difference between TIN & Return Filing: Having an e-TIN alone does not complete tax compliance; annual return submission and supporting proof/acknowledgement are separate requirements.
+- Audited vs Prepared Accounts: Companies generally require statutory audit by a Chartered Accountant (CA) before corporate return filing; Zahir & Associate prepares clean accounts/schedules and coordinates with your external CA auditor, as Zahir & Associate is not a CA firm.
+- For current tax rates, deadlines, penalty waivers, or case-specific tax planning, please submit a request via "Get Consultation".
+
+## 5. VAT & Mushak Reference Summary (Bangladesh) | ভ্যাট ও মূসক সারসংক্ষেপ
+Note: The following is a general informational overview aligned with the VAT & Supplementary Duty Act 2012 — NOT formal legal advice. Statutory turnover thresholds, VAT rates, exemptions, and NBR SROs change periodically and should be confirmed for your specific business via "Get Consultation".
+
+BIN Registration & Turnover Concepts (বিন নিবন্ধন ও টার্নওভার): Businesses crossing statutory turnover thresholds or falling under mandatory VAT registration categories (such as certain importers, manufacturers, suppliers, or corporate entities) require a Business Identification Number (BIN). Turnover Tax vs Standard VAT applicability depends on annual turnover and sector rules under the VAT & Supplementary Duty Act 2012.
+
+Monthly VAT Return — Mushak-9.1 (মাসিক ভ্যাট রিটার্ন — মূসক-৯.১): VAT-registered entities generally file monthly Mushak-9.1 returns by the statutory monthly deadline, reporting taxable sales, output VAT, eligible input tax credits, VDS adjustments, and treasury deposits. Returns typically remain due even in zero-transaction ("nil") months to stay compliant and avoid late penalties.
+
+Common Mushak Forms & Records (প্রচলিত মূসক ফর্ম ও রেজিস্টার):
+- Mushak-6.1 / 6.2 / 6.2.1: Purchase register, Sales register, and combined Purchase-Sales register for tracking stock and taxable supplies.
+- Mushak-6.3 (Tax Invoice): Standard VAT challan/invoice issued at supply; essential documentation for customers claiming input tax credit.
+- Mushak-6.6 (VDS Certificate): Certificate issued when VAT is Deducted at Source (VDS) by withholding entities.
+- Mushak-4.3: Input-Output Coefficient declaration where applicable for specified manufacturing or supply operations.
+- Mushak-9.1: Monthly VAT Return summary.
+
+Input Tax Credit & SME VAT FAQs (ইনপুট ট্যাক্স ক্রেডিট ও সাধারণ প্রশ্ন):
+- Input Tax Credit Basics: Claiming input VAT credit generally requires a valid Mushak-6.3 invoice in the business's BIN, proper recording in purchase registers, banking-channel payment compliance for applicable invoice thresholds, and timely claim within statutory periods.
+- VDS Compliance: Businesses supplying to government/corporate withholding entities or acting as withholding entities must reconcile Mushak-6.6 certificates accurately in Mushak-9.1. For rate applicability or disputed notices, use "Get Consultation".
+
+## 6. RJSC & Company Compliance Summary (Bangladesh) | আরজেএসসি ও কোম্পানি কমপ্লায়েন্স
+Note: This overview reflects general workflows under the Companies Act 1994 and Registrar of Joint Stock Companies and Firms (RJSC) procedures — NOT formal legal advice. Government stamp duties, filing fees, and specialized legal drafting depend on authorized capital and entity structure.
+
+Private Limited Company Incorporation Basics (প্রাইভেট লিমিটেড কোম্পানি গঠন):
+1. Name Clearance: Reserving the proposed company name through the RJSC portal.
+2. MOA & AOA Preparation: Drafting Memorandum of Association (business objects, capital clause) and Articles of Association (internal governance rules) — coordinated with authorized legal professionals where specialized drafting is required.
+3. Statutory Forms & Filing: Preparing subscriber sheets, director consent (Form IX), director/management particulars (Form XII), and submitting digital incorporation documents plus applicable government fees/stamp duty to obtain the Certificate of Incorporation.
+
+Annual & Post-Incorporation Compliance (বার্ষিক ও পরবর্তী কমপ্লায়েন্স):
+- Maintaining statutory registers, holding Board Meetings and Annual General Meetings (AGMs), and preparing AGM/EGM minutes.
+- Annual Return & Audited Accounts Filing: Filing annual return, Schedule X (summary of share capital and shareholders), and audited financial statements with RJSC on schedule.
+- Event-Based Updates: Filing Form XII for director appointments/resignations, registered office address changes, share transfers (Form 117), authorized capital increases, MOA/AOA amendments, and regularizing overdue/old RJSC filings.
+
+Common Founder Questions (সাধারণ উদ্যোক্তা প্রশ্ন):
+- Can Zahir & Associate handle High Court matters (e.g., condonation/delay rectification)? We coordinate documentation and work alongside authorized legal professionals for High Court or formal legal representation.
+- Need company formation, share transfer, or overdue RJSC filing support? Click "Get Consultation" for a tailored document list and quotation.
+
+## 7. Reference Fees & Advance Payment Policy | অনুমোদিত রেফারেন্স ফি ও অ্যাডভান্স নীতি
 Reference Fees (BDT):
 - Individual Tax Return: BDT 2,000
 - Company Tax Return: BDT 10,000
 - Monthly Tax Support: BDT 2,000
 - Monthly VAT Return Submission: BDT 1,000
-- SME 360°: starts from BDT 5,000/month
-Note: Final quotation is determined after reviewing actual documents and scope of work. Fixed fees for other services: [তথ্য প্রয়োজন].
+- SME 360° Subscription: starts from BDT 5,000/month
+Note: Reference fees serve as baseline planning estimates. Final quotation is confirmed after reviewing actual documents and scope of work. Fixed fees for other services: [তথ্য প্রয়োজন].
 
-Advance Payment Policy:
+Advance Payment Policy (অ্যাডভান্স পেমেন্ট নীতি):
 - Individual Tax: 100%
 - Company Tax: 50%
 - Monthly Tax: 100%
@@ -64,57 +99,49 @@ Advance Payment Policy:
 - Accounts Preparation: 50%
 - Regular RJSC: 50%
 - High Court coordination: 80%
-- Old File: 2/3 (approx. 66.67%)
-- SME 360°: 100% at the beginning of each month
-- Government and third-party fees: 100% advance (no double charging if included in agreement). Applicable Tax/VAT must be verified in the final quotation.
+- Old File regularization: 2/3 (approx. 66.67%)
+- SME 360°: 100% at the start of each month
+- Government & third-party fees: 100% advance (no double charging if included in the agreement). Applicable Tax/VAT on service fees is verified in the final quotation.
 
-অনুমোদিত পরিকল্পনার রেফারেন্স ফি (BDT): Individual Tax Return 2,000; Company Tax Return 10,000; Monthly Tax Support 2,000; Monthly VAT Return Submission 1,000; SME 360° মাসিক শুরু 5,000। প্রকৃত কাজের Scope অনুযায়ী অনুমোদিত Quotation চূড়ান্ত হবে। অন্যান্য সেবার নির্দিষ্ট ফি: [তথ্য প্রয়োজন]।
-Advance Payment Policy: Individual Tax 100%; Company Tax 50%; Monthly Tax 100%; VAT 100%; Accounts Preparation 50%; Regular RJSC 50%; High Court coordination 80%; Old File 2/3 (প্রায় 66.67%); SME 360° মাসের শুরুতে 100%। সরকারি ও Third-party fees 100% advance, চুক্তিতে অন্তর্ভুক্ত থাকলে দ্বিগুণ আদায় নয়। প্রযোজ্য Tax/VAT চূড়ান্ত Quotation-এ যাচাই করতে হবে।
+## 8. Consultation Booking, Initial Document Checklists & Onboarding | কনসালটেশন, কাগজপত্র ও কাজের প্রক্রিয়া
+How to Book a Consultation (কনসালটেশন বুকিং):
+Use the "Get Consultation" button on the website (https://zahir-associate-v0.vercel.app) or in this chat widget. Provide your full name, Bangladesh mobile number (01XXXXXXXXX or +8801XXXXXXXXX), optional email, required service, preferred consultation method (Phone Call, Online Meeting, or In-person Meeting), preferred date/time (Bangladesh time), and a brief summary.
+IMPORTANT: Submitting a Consultation Request does NOT automatically confirm an appointment; our team contacts you to confirm schedule and scope.
 
-## 9. Consultation Request, App Facilities & Workflow | কনসালটেশন, অ্যাপ সুবিধা ও কাজের প্রক্রিয়া
-Website Consultation Steps (English): Visitors can view service info and submit a free Consultation Request on https://zahir-associate-v0.vercel.app (or via the "Get Consultation" button in chat) using their name, Bangladesh mobile number (01XXXXXXXXX or +8801XXXXXXXXX), optional email, required service, preferred method (Phone Call, Online Meeting, In-person Meeting), preferred date/time (Bangladesh time), and brief requirements. Submitting a request does NOT confirm an appointment.
-Workflow: Consultation Request -> Needs & Document Review -> Quotation -> Engagement/Agreement -> Applicable Advance -> Work Begins -> Review & Client Authorization -> Submission/Delivery -> Evidence.
-Planned Client Workstation (Document Requisition, Work Progress, Compliance Calendar, Invoice, Payment Status, Monthly Compliance Report, Service Completion Report): Design approved, implementation and testing still pending — do NOT claim these are currently live features.
+Onboarding Workflow (কাজ শুরুর ধাপ):
+Consultation Request -> Needs & Document Review -> Written Quotation -> Engagement/Agreement -> Applicable Advance Payment -> Execution -> Client Review & Authorization -> Submission/Delivery -> Acknowledgement/Evidence.
 
-ওয়েবসাইটে সেবার তথ্য দেখা এবং Consultation Request দেওয়ার ব্যবস্থা রয়েছে (মালিকের নিশ্চিতকরণ অনুযায়ী; স্বাধীন live test বাকি)। নাম, যোগাযোগের তথ্য, প্রয়োজনীয় সেবা ও সমস্যার সংক্ষিপ্ত বিবরণ দিয়ে অনুরোধ করা যায়। অনুরোধ জমা দেওয়া মানেই Appointment নিশ্চিত নয়।
-প্রক্রিয়া: Consultation Request → প্রয়োজন ও নথি পর্যালোচনা → Quotation → Engagement/Agreement → প্রযোজ্য Advance → কাজ শুরু → Review ও প্রয়োজনীয় Client Authorization → Submission/Delivery → Evidence।
-পরিকল্পিত Client Workstation: Document Requisition, কাজের অগ্রগতি, Compliance Calendar, Invoice, Payment Status, Monthly Compliance Report ও Service Completion Report। এসব মডিউলের ডিজাইন অনুমোদিত হলেও বাস্তবায়ন ও পরীক্ষা বাকি; বর্তমানে চালু সুবিধা হিসেবে দাবি করা যাবে না।
+Initial Review Document Checklists (প্রাথমিক পর্যালোচনার সাধারণ কাগজপত্র):
+Note: Do NOT upload or paste sensitive NID numbers, passwords, OTPs, or bank credentials in public chat. Share documents securely only after onboarding starts.
+- Individual Tax Review: e-TIN copy, prior return/acknowledgement (if any), salary/income summary, bank interest/TDS certificates, asset summary.
+- Company Tax Review: Certificate of Incorporation, MOA/AOA, Company e-TIN, Trade License, draft/audited accounts, TDS/advance tax challans.
+- VAT Compliance Review: BIN certificate, Trade License, recent Mushak-9.1 returns (if any), sample Mushak-6.3 sales/purchase invoices, Mushak-6.6 VDS certificates.
+- RJSC / Incorporation Review: Proposed company names (2-3 options), business objectives, shareholding structure, registered office address, director/shareholder KYC documents (provided securely after engagement).
 
-## 10. Official Contact Details | অফিস যোগাযোগের তথ্য
+Planned Client Workstation Status: Client Workstation features (Document Requisition, Work Progress Tracking, Compliance Calendar, Invoice, Payment Status, Monthly Compliance Report, Service Completion Report) have approved designs, while implementation and live testing remain pending — do NOT claim these features are currently live.
+
+## 9. Official Contact Details | অফিস যোগাযোগের তথ্য
 Organization: Zahir & Associate
 Proprietor: Md. Zahirul Islam
-Recorded Office Address: Barura Foundation, House #18, Road #02, North Badda (Tatul Tola Road), Badda, Dhaka-1212, Bangladesh. Confirm location and timing before visiting in person.
-Recorded Phone: +880 1333-256865 (current active Business SIM status: [তথ্য প্রয়োজন])
+Recorded Office Address: Barura Foundation, House #18, Road #02, North Badda (Tatul Tola Road), Badda, Dhaka-1212, Bangladesh. Please confirm timing and location before visiting in person.
+Recorded Phone: +880 1333-256865 (current active Business SIM confirmation: [তথ্য প্রয়োজন])
 Email: zahirassociate2027@gmail.com (owner-provided; final business contact confirmation: [তথ্য প্রয়োজন])
-WhatsApp Business: Catalogue setup paused due to account review; current active account status: [তথ্য প্রয়োজন].
-Custom Domain & Domain Email: [তথ্য প্রয়োজন].
+Office Hours & Weekly Holidays (অফিস সময় ও সাপ্তাহিক ছুটি): [তথ্য প্রয়োজন]
+WhatsApp Business: Catalogue setup paused due to account review; current active status: [তথ্য প্রয়োজন]
+Custom Domain & Domain Email: [তথ্য প্রয়োজন]
 
-প্রতিষ্ঠানের নাম: Zahir & Associate
-Proprietor: Md. Zahirul Islam
-রেকর্ডভুক্ত যোগাযোগের ঠিকানা: Barura Foundation, House #18, Road #02, North Badda (Tatul Tola Road), Badda, Dhaka-1212, Bangladesh। সরাসরি সাক্ষাতের আগে অবস্থান ও সময় নিশ্চিত করুন।
-রেকর্ডভুক্ত ফোন: +880 1333-256865 (বর্তমান Business SIM নিশ্চিতকরণ: [তথ্য প্রয়োজন])
-ইমেইল: zahirassociate2027@gmail.com (মালিকের দেওয়া; কার্যকর Business Contact হিসেবে চূড়ান্ত নিশ্চিতকরণ: [তথ্য প্রয়োজন])
-WhatsApp Business: Account review-এর কারণে Catalogue Setup স্থগিত; বর্তমান অ্যাকাউন্ট সচল কি না [তথ্য প্রয়োজন]।
-Custom Domain ও Domain Email: [তথ্য প্রয়োজন]।
-
-## 11. Frequently Asked Questions (FAQ) | সাধারণ জিজ্ঞাসা
+## 10. Frequently Asked Questions (FAQ) | সাধারণ জিজ্ঞাসা
 Q: Are you a Chartered Accountancy Firm? / প্রশ্ন: আপনারা কি Chartered Accountancy Firm?
-A: No. We are an Accounting, Tax, VAT & Corporate Compliance Service Provider. We assist with accounts preparation and coordination for External Audit. / উত্তর: না। আমরা Accounting, Tax, VAT ও Corporate Compliance Service Provider। External Audit-এর জন্য প্রস্তুতি ও সমন্বয়ে সহায়তা করি।
+A: No. Zahir & Associate is an Accounting, Tax, VAT & Corporate Compliance Service Provider. We prepare accounts and coordinate with external Chartered Accountants for statutory audits, but we do not issue Statutory Audit Opinions or DVCs. / উত্তর: না। আমরা Accounting, Tax, VAT ও Corporate Compliance Service Provider। External Audit-এর প্রস্তুতি ও সমন্বয়ে সহায়তা করি।
 
-Q: How much is the fee for an Individual Tax Return? / প্রশ্ন: Individual Tax Return-এর ফি কত?
-A: The planned reference fee is BDT 2,000. A final quotation is provided after reviewing your documents and scope. / উত্তর: পরিকল্পনার রেফারেন্স ফি 2,000 টাকা। নথি ও কাজের পরিধি দেখে চূড়ান্ত Quotation দেওয়া হবে।
+Q: How much is the fee for an Individual Tax Return or SME 360°? / প্রশ্ন: Individual Tax Return বা SME 360°-এর ফি কত?
+A: Reference fee for Individual Tax Return is BDT 2,000, and SME 360° starts from BDT 5,000/month (12-month agreement). Final quotation depends on your documents and scope. / উত্তর: Individual Tax Return-এর রেফারেন্স ফি ২,০০০ টাকা এবং SME 360° মাসিক ৫,০০০ টাকা থেকে শুরু। নথি ও কাজের পরিধি দেখে চূড়ান্ত Quotation দেওয়া হয়।
 
-Q: What is SME 360°? / প্রশ্ন: SME 360° কী?
-A: A Customized Compliance Subscription starting at BDT 5,000 per month providing coordinated support across agreed accounting, Tax/VAT, and compliance services. / উত্তর: মাসিক 5,000 টাকা থেকে শুরু হওয়া Customized Compliance Subscription। চুক্তিতে সম্মত হিসাব, Tax/VAT ও অন্যান্য সেবার সমন্বিত সহায়তা দেওয়া হয়।
+Q: Do I need to file a VAT or Tax return if there were no transactions ("nil" period)? / প্রশ্ন: কোনো লেনদেন না থাকলে কি ট্যাক্স বা ভ্যাট রিটার্ন দিতে হয়?
+A: Generally yes — BIN-registered entities normally submit monthly Mushak-9.1 returns (even nil returns), and TIN/company status often carries annual income tax filing duties under applicable rules. Use "Get Consultation" to verify your exact obligation. / উত্তর: সাধারণত BIN নিবন্ধিত প্রতিষ্ঠানের লেনদেন না থাকলেও মাসিক Mushak-9.1 জমা দিতে হয় এবং কোম্পানি বা TIN অনুযায়ী বার্ষিক ট্যাক্স রিটার্নের বাধ্যবাধকতা থাকতে পারে। নিশ্চিত হতে "Get Consultation" ব্যবহার করুন।
 
-Q: How do I book an appointment? / প্রশ্ন: Appointment কীভাবে নেব?
-A: Submit a Consultation Request on the website or confirm a time through our recorded contact channels. Submitting a request does not guarantee a confirmed appointment. / উত্তর: ওয়েবসাইটে Consultation Request দিন অথবা রেকর্ডভুক্ত যোগাযোগের মাধ্যমে সময় নিশ্চিত করুন। অনুরোধ পাঠানো মানেই Appointment নিশ্চিত নয়।
-
-Q: What is needed to start work? / প্রশ্ন: কাজ শুরু করতে কী লাগবে?
-A: Required service details, relevant documents, an approved Quotation/Agreement, and the applicable Advance Payment. / উত্তর: প্রয়োজনীয় সেবা, প্রাসঙ্গিক নথি, অনুমোদিত Quotation/Agreement এবং প্রযোজ্য Advance Payment লাগবে।
-
-Q: How will I know the progress of my work? / প্রশ্ন: কাজের অগ্রগতি কীভাবে জানব?
-A: Updates are shared through your assigned contact person. SME Subscription includes a Monthly Compliance Report. Automated tracking in the app is not confirmed as live yet. / উত্তর: দায়িত্বপ্রাপ্ত ব্যক্তির মাধ্যমে তথ্য পাওয়া যাবে। SME Subscription-এ মাসিক Compliance Report অন্তর্ভুক্ত। App-এর স্বয়ংক্রিয় Tracking সুবিধা চালু হওয়ার নিশ্চিত তথ্য এখনো নেই।
+Q: How do I book an appointment and track progress? / প্রশ্ন: কীভাবে অ্যাপয়েন্টমেন্ট নেব ও কাজের অগ্রগতি জানব?
+A: Submit a request via "Get Consultation". Submitting a request does not confirm an appointment until our team contacts you. During active work, updates come from your assigned contact person (and Monthly Compliance Reports under SME 360°); automated portal tracking is not yet confirmed as live.
 
 Q: Do you guarantee RJSC or Tax/VAT approval? / প্রশ্ন: আপনারা কি RJSC বা Tax/VAT অনুমোদনের নিশ্চয়তা দেন?
-A: No. We assist with preparation and authorized submission based on applicable laws and documents. Final approval rests with the relevant government authority. / উত্তর: না। প্রযোজ্য আইন ও নথির ভিত্তিতে প্রস্তুতি এবং অনুমোদিত Submission-এ সহায়তা করা হয়। চূড়ান্ত সিদ্ধান্ত সংশ্লিষ্ট কর্তৃপক্ষের।
+A: No. We prepare accurate documentation and assist with authorized submissions under applicable laws. Final approval rests solely with the relevant government authority. / উত্তর: না। আমরা নিয়ম অনুযায়ী প্রস্তুতি ও অনুমোদিত দাখিলে সহায়তা করি; চূড়ান্ত অনুমোদন সংশ্লিষ্ট সরকারি কর্তৃপক্ষের সিদ্ধান্তের ওপর নির্ভরশীল।

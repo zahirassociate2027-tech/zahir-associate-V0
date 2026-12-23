@@ -1,0 +1,20 @@
+ZAHIR & ASSOCIATE — STATUTORY REFERENCE NOTE: VAT & SUPPLEMENTARY DUTY ACT 2012 (BANGLADESH)
+Disclaimer: General informational reference only. Not formal legal advice. Turnover thresholds, VAT/SD rates, exemptions, and NBR SROs change periodically. Confirm applicability via Get Consultation.
+
+1. BIN Registration & Applicability
+- Businesses exceeding statutory annual turnover thresholds or engaged in mandatory VAT sectors (e.g., certain importers, manufacturers, corporate suppliers, service sectors) require a 13-digit Business Identification Number (BIN).
+- Standard VAT vs Turnover Tax vs Exempted supplies depend on annual turnover and current NBR schedules.
+
+2. Monthly VAT Return (Mushak-9.1) & Core Registers
+- Mushak-9.1: Monthly VAT return filed with NBR reporting taxable supplies, output VAT, eligible input VAT credit, VDS adjustments, and treasury deposits. Nil returns generally remain mandatory even in months with zero transactions.
+- Mushak-6.1 / 6.2 / 6.2.1: Purchase, Sales, and combined Purchase-Sales registers.
+- Mushak-6.3: Official Tax Invoice required at supply and essential to substantiate input tax credit.
+- Mushak-6.6: VAT Deducted at Source (VDS) certificate issued by withholding entities.
+- Mushak-4.3: Input-Output Coefficient declaration where required for specified supplies/manufacturing.
+
+3. Input Tax Credit Basics
+- Valid Mushak-6.3 invoice bearing buyer's BIN, proper register entries, banking-channel payment compliance above statutory invoice limits, and filing within statutory claim windows are key conditions for input tax credit eligibility.
+
+4. Bilingual Quick Reference (বাংলা সারসংক্ষেপ)
+- মূল্য সংযোজন কর ও সম্পূরক শুল্ক আইন ২০১২ অনুযায়ী প্রযোজ্য ব্যবসার জন্য BIN নিবন্ধন, Mushak-6.3 চালান ইস্যু, Mushak-6.1/6.2/6.2.1 খাতা সংরক্ষণ এবং প্রতি মাসে Mushak-9.1 রিটার্ন (লেনদেন না থাকলেও নিল রিটার্ন) দাখিল করা প্রয়োজন।
+- নির্দিষ্ট পণ্যের ভ্যাট হার বা ইনপুট ক্রেডিট যোগ্যতা যাচাই করতে "Get Consultation" ব্যবহার করুন।
