@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { CalendarCheck, MessageSquare, RotateCcw, Send, X } from "lucide-react"
+import { CalendarCheck, RotateCcw, Send, X } from "lucide-react"
 import { useConsultation } from "@/components/consultation/consultation-provider"
 
 type ChatMessage = {
@@ -198,22 +198,22 @@ export function SupportChatWidget() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open Zahir & Associate Customer Support Chat"
-          className="fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-2xl border border-teal-400/30 bg-[#071c1d]/95 p-1.5 pr-3.5 text-white shadow-2xl shadow-black/50 backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-emerald-400/55 hover:bg-[#0d2829] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:bottom-6 sm:right-6"
+          title={copy.launcherLabel}
+          className="fixed bottom-4 right-4 z-40 flex size-14 items-center justify-center rounded-full border border-teal-400/35 bg-[#071c1d]/95 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-[#0d2829] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:bottom-6 sm:right-6"
         >
-          <span className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-xs">
+          <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white p-1.5 shadow-xs">
             <Image
               src="/assets/aistudio/Interlocking_Navy_and_Teal_ZA_Monogram_255b54fe.png"
               alt="Zahir & Associate monogram"
-              width={36}
-              height={36}
+              width={40}
+              height={40}
               className="h-full w-full object-contain"
             />
           </span>
-          <span className="flex items-center gap-2 text-sm font-semibold tracking-tight text-slate-100">
-            <MessageSquare aria-hidden="true" className="size-4 text-[#14b8a6]" />
-            <span>{copy.launcherLabel}</span>
-            <span aria-hidden="true" className="size-2 rounded-full bg-[#10b981]" />
-          </span>
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0.5 right-0.5 size-3 rounded-full border-2 border-[#071c1d] bg-[#10b981]"
+          />
         </button>
       )}
 

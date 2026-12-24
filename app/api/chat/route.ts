@@ -9,7 +9,11 @@ export const dynamic = "force-dynamic"
 
 const GEMINI_CHAT_MODEL = "gemini-4-hydrogen"
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-const GROQ_CHAT_MODEL = "llama-3.3-70b-versatile"
+const GROQ_FALLBACK_MODELS = [
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
+  "qwen/qwen3.8-27b",
+] as const
 const RATE_LIMIT_WINDOW_MS = 60_000
 const RATE_LIMIT_MAX_REQUESTS = 20
 
@@ -133,46 +137,63 @@ async function callGroqWithRetry(
   turns: ChatTurn[],
   systemInstruction: string,
 ): Promise<string | null> {
-  const model = process.env["GROQ_MODEL"]?.trim() || GROQ_CHAT_MODEL
-  const maxAttempts = 2
+  const configuredModel = process.env["GROQ_MODEL"]?.trim()
+  const models = configuredModel
+    ? [configuredModel, ...GROQ_FALLBACK_MODELS.filter((m) => m !== configuredModel)]
+    : [...GROQ_FALLBACK_MODELS]
 
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    const response = await fetch(GROQ_API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${groqApiKey}`,
-      },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: "system", content: systemInstruction }, ...turns],
-        temperature: 0.2,
-        max_tokens: 700,
-      }),
-      signal: AbortSignal.timeout(15_000),
-    })
+  let lastError: Error | null = null
 
-    if (response.ok) {
-      const payload = (await response.json().catch(() => ({}))) as {
-        choices?: Array<{ message?: { content?: string | null } }>
+  for (const model of models) {
+    const maxAttempts = 2
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const response = await fetch(GROQ_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${groqApiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: "system", content: systemInstruction }, ...turns],
+          temperature: 0.2,
+          max_tokens: 1200,
+        }),
+        signal: AbortSignal.timeout(15_000),
+      })
+
+      if (response.ok) {
+        const payload = (await response.json().catch(() => ({}))) as {
+          choices?: Array<{ message?: { content?: string | null } }>
+        }
+        const reply = payload.choices?.[0]?.message?.content?.trim()
+        if (reply) return reply
+        lastError = new Error(`Empty Groq response (${model})`)
+        break
       }
-      const reply = payload.choices?.[0]?.message?.content?.trim()
-      if (reply) return reply
-      throw new Error("Empty Groq response")
-    }
 
-    const isTransient = response.status === 429 || response.status >= 500
-    if (!isTransient || attempt === maxAttempts) {
-      const err = new Error(`Groq request failed with status ${response.status}`) as Error & {
+      const isTransient = response.status === 429 || response.status >= 500
+      const isModelUnavailable = response.status === 404 || response.status === 400
+      const err = new Error(`Groq request failed (${model}, status ${response.status})`) as Error & {
         status?: number
       }
       err.status = response.status
-      throw err
+      lastError = err
+
+      if (isModelUnavailable) {
+        console.error(`[api/chat] ${err.message}; trying next fallback model.`)
+        break
+      }
+
+      if (!isTransient || attempt === maxAttempts) {
+        console.error(`[api/chat] ${err.message}`)
+        break
+      }
+      await new Promise((resolve) => setTimeout(resolve, 350 * attempt))
     }
-    await new Promise((resolve) => setTimeout(resolve, 350 * attempt))
   }
 
-  return null
+  throw lastError ?? new Error("All Groq fallback models failed")
 }
 
 export async function POST(request: Request) {
