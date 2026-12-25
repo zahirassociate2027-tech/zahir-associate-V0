@@ -9,6 +9,11 @@ const nextConfig = (phase) => ({
   images: {
     unoptimized: true,
   },
+  experimental: {
+    outputFileTracingIncludes: {
+      "/api/chat": ["./data/knowledge.txt", "./data/laws/*.txt"],
+    },
+  },
 })
 
 export default nextConfig

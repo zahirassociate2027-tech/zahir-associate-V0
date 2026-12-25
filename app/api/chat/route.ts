@@ -2,10 +2,15 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import { getGeminiClient, readServerGroqApiKey } from "@/lib/ai/gemini"
 import { buildRagSystemInstruction } from "@/lib/ai/knowledge"
-import { retrieveKnowledgeChunks, type ChatTurn } from "@/lib/ai/rag-memory"
+import {
+  buildPolicyGuardrailReply,
+  retrieveKnowledgeChunks,
+  type ChatTurn,
+} from "@/lib/ai/rag-memory"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
+export const maxDuration = 30
 
 const GEMINI_CHAT_MODEL = "gemini-4-hydrogen"
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -14,6 +19,13 @@ const GROQ_FALLBACK_MODELS = [
   "openai/gpt-oss-20b",
   "qwen/qwen3.8-27b",
 ] as const
+
+const TOTAL_PROVIDER_BUDGET_MS = 26_000
+const GEMINI_REQUEST_TIMEOUT_MS = 10_000
+const GEMINI_FALLBACK_RESERVE_MS = 12_000
+const GROQ_MODEL_TIMEOUT_MS = 7_000
+const MIN_ATTEMPT_BUDGET_MS = 1_500
+
 const RATE_LIMIT_WINDOW_MS = 60_000
 const RATE_LIMIT_MAX_REQUESTS = 20
 
@@ -71,6 +83,29 @@ function getHttpStatus(error: unknown): number | undefined {
   return undefined
 }
 
+function getErrorName(error: unknown): string {
+  if (error instanceof Error && error.name) return error.name
+  return "UnknownError"
+}
+
+function remainingBudgetMs(deadlineMs: number): number {
+  return Math.max(0, deadlineMs - Date.now())
+}
+
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      const err = new Error(`${label} timed out after ${timeoutMs}ms`)
+      err.name = "TimeoutError"
+      reject(err)
+    }, timeoutMs)
+  })
+  return Promise.race([promise, timeoutPromise]).finally(() => {
+    if (timer) clearTimeout(timer)
+  })
+}
+
 function normalizeConversationTurns(messages: ChatTurn[]): ChatTurn[] {
   const turns: ChatTurn[] = []
 
@@ -99,43 +134,72 @@ function toGeminiSteps(
   }))
 }
 
-async function callGeminiWithRetry(
+async function callGeminiWithBudget(
   ai: NonNullable<ReturnType<typeof getGeminiClient>>,
   turns: ChatTurn[],
   systemInstruction: string,
+  deadlineMs: number,
+  hasGroqFallback: boolean,
 ): Promise<string | null> {
   const input = toGeminiSteps(turns)
+  const reserveMs = hasGroqFallback ? GEMINI_FALLBACK_RESERVE_MS : 0
   const maxAttempts = 2
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const availableMs = remainingBudgetMs(deadlineMs) - (attempt === 1 ? reserveMs : reserveMs)
+    const timeoutMs = Math.min(GEMINI_REQUEST_TIMEOUT_MS, Math.max(0, availableMs))
+    if (timeoutMs < MIN_ATTEMPT_BUDGET_MS) {
+      const err = new Error("Insufficient budget remaining for Gemini attempt")
+      err.name = "TimeoutError"
+      throw err
+    }
+
+    const startedAt = Date.now()
     try {
-      const interaction = await ai.interactions.create({
-        model: GEMINI_CHAT_MODEL,
-        input,
-        system_instruction: systemInstruction,
-        generation_config: { thinking_level: "low" },
-        store: false,
-      })
+      const interaction = await withTimeout(
+        ai.interactions.create({
+          model: GEMINI_CHAT_MODEL,
+          input,
+          system_instruction: systemInstruction,
+          generation_config: { thinking_level: "low" },
+          store: false,
+        }),
+        timeoutMs,
+        "Gemini",
+      )
       const reply = interaction.output_text?.trim()
       if (reply) return reply
       throw new Error("Empty Gemini response")
     } catch (error) {
       const status = getHttpStatus(error)
+      const errName = getErrorName(error)
+      const elapsedMs = Date.now() - startedAt
+      console.error(
+        `[api/chat] Gemini error (model=${GEMINI_CHAT_MODEL}, attempt=${attempt}, name=${errName}, status=${status ?? "n/a"}, elapsedMs=${elapsedMs})`,
+      )
+
       const isTransient = status === 429 || (status !== undefined && status >= 500)
-      if (!isTransient || attempt === maxAttempts) {
+      const backoffMs = 300 * attempt
+      const canRetry =
+        isTransient &&
+        attempt < maxAttempts &&
+        remainingBudgetMs(deadlineMs) - reserveMs > MIN_ATTEMPT_BUDGET_MS + backoffMs
+
+      if (!canRetry) {
         throw error
       }
-      await new Promise((resolve) => setTimeout(resolve, 350 * attempt))
+      await new Promise((resolve) => setTimeout(resolve, backoffMs))
     }
   }
 
   return null
 }
 
-async function callGroqWithRetry(
+async function callGroqWithBudget(
   groqApiKey: string,
   turns: ChatTurn[],
   systemInstruction: string,
+  deadlineMs: number,
 ): Promise<string | null> {
   const configuredModel = process.env["GROQ_MODEL"]?.trim()
   const models = configuredModel
@@ -145,8 +209,16 @@ async function callGroqWithRetry(
   let lastError: Error | null = null
 
   for (const model of models) {
-    const maxAttempts = 2
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const availableMs = remainingBudgetMs(deadlineMs)
+    if (availableMs < MIN_ATTEMPT_BUDGET_MS) {
+      lastError = lastError ?? new Error("Provider time budget exhausted")
+      break
+    }
+
+    const timeoutMs = Math.min(GROQ_MODEL_TIMEOUT_MS, availableMs)
+    const startedAt = Date.now()
+
+    try {
       const response = await fetch(GROQ_API_URL, {
         method: "POST",
         headers: {
@@ -159,7 +231,7 @@ async function callGroqWithRetry(
           temperature: 0.2,
           max_tokens: 1200,
         }),
-        signal: AbortSignal.timeout(15_000),
+        signal: AbortSignal.timeout(timeoutMs),
       })
 
       if (response.ok) {
@@ -169,27 +241,39 @@ async function callGroqWithRetry(
         const reply = payload.choices?.[0]?.message?.content?.trim()
         if (reply) return reply
         lastError = new Error(`Empty Groq response (${model})`)
-        break
+        console.error(
+          `[api/chat] Groq empty response (model=${model}, elapsedMs=${Date.now() - startedAt})`,
+        )
+        continue
       }
 
-      const isTransient = response.status === 429 || response.status >= 500
-      const isModelUnavailable = response.status === 404 || response.status === 400
-      const err = new Error(`Groq request failed (${model}, status ${response.status})`) as Error & {
+      const status = response.status
+      const err = new Error(`Groq request failed (${model}, status ${status})`) as Error & {
         status?: number
       }
-      err.status = response.status
+      err.status = status
       lastError = err
 
-      if (isModelUnavailable) {
-        console.error(`[api/chat] ${err.message}; trying next fallback model.`)
+      console.error(
+        `[api/chat] Groq HTTP error (model=${model}, status=${status}, elapsedMs=${Date.now() - startedAt})`,
+      )
+
+      // Invalid API key / unauthorized applies to every Groq model; stop immediately.
+      if (status === 401 || status === 403) {
         break
       }
 
-      if (!isTransient || attempt === maxAttempts) {
-        console.error(`[api/chat] ${err.message}`)
-        break
-      }
-      await new Promise((resolve) => setTimeout(resolve, 350 * attempt))
+      // 400/404/429/5xx: advance immediately to the next fallback model inside the 26s budget.
+      continue
+    } catch (error) {
+      const errName = getErrorName(error)
+      const wrapped = new Error(`Groq network/timeout error (${model}, ${errName})`)
+      wrapped.name = errName
+      lastError = wrapped
+      console.error(
+        `[api/chat] Groq request error (model=${model}, name=${errName}, elapsedMs=${Date.now() - startedAt}); trying next fallback model.`,
+      )
+      continue
     }
   }
 
@@ -224,23 +308,44 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "At least one user message is required." }, { status: 400 })
   }
 
-  const ai = getGeminiClient()
+  const latestUserText = turns[turns.length - 1]?.content ?? ""
+  const { chunks, source, relevance } = retrieveKnowledgeChunks(turns, 5)
+
+  // Deterministically refuse private-data requests and irrelevant off-topic prompts without exposing data or calling paid APIs.
+  if (relevance === "private_request" || relevance === "irrelevant") {
+    return NextResponse.json(
+      {
+        reply: buildPolicyGuardrailReply(relevance, latestUserText),
+        provider: "policy",
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    )
+  }
+
+  const ai = getGeminiClient(GEMINI_REQUEST_TIMEOUT_MS)
   const groqApiKey = readServerGroqApiKey()
 
   if (!ai && !groqApiKey) {
+    console.error("[api/chat] No AI provider API keys configured on server.")
     return NextResponse.json(
       { error: "Chat assistant is not configured right now. Please use Get Consultation to reach our office." },
       { status: 503, headers: { "Cache-Control": "no-store" } },
     )
   }
 
-  const { chunks } = retrieveKnowledgeChunks(turns, 5)
-  const systemInstruction = buildRagSystemInstruction(chunks)
+  const deadlineMs = Date.now() + TOTAL_PROVIDER_BUDGET_MS
+  const systemInstruction = buildRagSystemInstruction(chunks, { source, relevance })
 
-  // 1. Primary provider: Gemini
+  // 1. Primary provider: Gemini (reserves 12s for Groq fallback when configured)
   if (ai) {
     try {
-      const geminiReply = await callGeminiWithRetry(ai, turns, systemInstruction)
+      const geminiReply = await callGeminiWithBudget(
+        ai,
+        turns,
+        systemInstruction,
+        deadlineMs,
+        Boolean(groqApiKey),
+      )
       if (geminiReply) {
         return NextResponse.json(
           { reply: geminiReply, provider: "gemini" },
@@ -248,22 +353,24 @@ export async function POST(request: Request) {
         )
       }
     } catch {
-      // Fall through automatically to Groq fallback when configured.
+      // Safe status/name already logged; fall through to Groq within remaining budget.
     }
   }
 
-  // 2. Automatic fallback provider: Groq
-  if (groqApiKey) {
+  // 2. Automatic fallback provider: Groq (within strict 26s total wall-clock budget)
+  if (groqApiKey && remainingBudgetMs(deadlineMs) >= MIN_ATTEMPT_BUDGET_MS) {
     try {
-      const groqReply = await callGroqWithRetry(groqApiKey, turns, systemInstruction)
+      const groqReply = await callGroqWithBudget(groqApiKey, turns, systemInstruction, deadlineMs)
       if (groqReply) {
         return NextResponse.json(
           { reply: groqReply, provider: "groq" },
           { headers: { "Cache-Control": "no-store" } },
         )
       }
-    } catch {
-      // Both Gemini and Groq failed.
+    } catch (error) {
+      console.error(
+        `[api/chat] All Groq fallback models failed (name=${getErrorName(error)}, remainingMs=${remainingBudgetMs(deadlineMs)})`,
+      )
     }
   }
 

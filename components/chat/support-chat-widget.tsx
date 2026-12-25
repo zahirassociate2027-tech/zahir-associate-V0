@@ -30,6 +30,7 @@ const UI_COPY: Record<
     closeLabel: string
     retryLabel: string
     errorFallback: string
+    timeoutFallback: string
   }
 > = {
   en: {
@@ -52,6 +53,7 @@ const UI_COPY: Record<
     closeLabel: "Close chat",
     retryLabel: "Retry",
     errorFallback: "Unable to reach the assistant right now. Please try again.",
+    timeoutFallback: "The request timed out. Please try again or use Get Consultation.",
   },
   bn: {
     launcherLabel: "সহায়তা",
@@ -73,6 +75,7 @@ const UI_COPY: Record<
     closeLabel: "চ্যাট বন্ধ করুন",
     retryLabel: "আবার চেষ্টা করুন",
     errorFallback: "এই মুহূর্তে উত্তর পাওয়া যাচ্ছে না। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    timeoutFallback: "উত্তর আসতে বেশি সময় লাগছে। অনুগ্রহ করে আবার চেষ্টা করুন অথবা Get Consultation ব্যবহার করুন।",
   },
 }
 
@@ -112,6 +115,8 @@ export function SupportChatWidget() {
   async function requestReply(conversation: ChatMessage[]) {
     setError(null)
     setLoading(true)
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 28_000)
 
     try {
       const payloadMessages = conversation
@@ -122,6 +127,7 @@ export function SupportChatWidget() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: payloadMessages }),
+        signal: controller.signal,
       })
 
       const data = (await response.json().catch(() => ({}))) as { reply?: string; error?: string }
@@ -138,9 +144,12 @@ export function SupportChatWidget() {
       }
 
       setMessages((prev) => [...prev, assistantMessage])
-    } catch {
-      setError(copy.errorFallback)
+    } catch (err) {
+      const isTimeout =
+        err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError")
+      setError(isTimeout ? copy.timeoutFallback : copy.errorFallback)
     } finally {
+      window.clearTimeout(timeoutId)
       setLoading(false)
     }
   }

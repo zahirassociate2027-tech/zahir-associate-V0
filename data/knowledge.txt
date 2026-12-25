@@ -31,10 +31,10 @@ VAT Management (ভ্যাট কমপ্লায়েন্স): BIN registra
 RJSC & Corporate Compliance (আরজেএসসি ও কর্পোরেট সেবা): Private Limited Company formation support, Name Clearance, MOA/AOA preparation support, Annual Return, Schedule X, applicable Form IX/XII, share transfer, director/registered office changes, AGM/EGM/Board documentation, MOA/AOA amendments, and old filing regularization. Legal matters requiring licensed advocates or High Court work are coordinated through authorized legal professionals.
 
 SME 360° — Flagship Complete Business Support (কমপ্লিট বিজনেস সাপোর্ট):
-"One Partner. One Package. One Monthly Fee." A customized monthly compliance subscription starting from BDT 5,000/month under a 12-month agreement. Initial scope can combine agreed Accounting/Bookkeeping, Bank Reconciliation, Tax/VAT Return filing, and compliance monitoring, tailored to company size and transaction volume. Includes a Monthly Compliance Report, 30-day written cancellation notice, and pro-rata refund of unused advance after deducting completed work and actual costs (no double deduction). Fee revisions and renewals require mutual consent.
+"One Partner. One Package. One Monthly Fee." A customized monthly compliance subscription under a proposed 12-month service agreement, with no published fixed rate. The monthly fee is proposed based on business size, transaction volume, and agreed compliance requirements. Support areas can include Bookkeeping and Accounting, Monthly Financial Reporting, Annual Financial Statements Preparation, Individual and Corporate Income Tax Compliance, VAT Compliance and Monthly Returns, TDS/VDS Compliance Support, RJSC Documentation and Annual Filing, AGM/EGM/Board Documentation, Business Registration and Trade License Renewal Support, Payroll Documentation, External Audit Coordination, Regulatory Deadline Monitoring, Business Advisory, and coordination with authorized legal professionals. Government fees and external professional fees are subject to separate agreement.
 
 ## 4. Income Tax & Statutory Reference Summary (Bangladesh) | আয়কর ও আইনগত সারসংক্ষেপ
-Note: The following is general informational guidance aligned with Bangladesh's Income Tax Act 2023 and Finance Act updates — NOT formal legal or tax advice. Specific tax slabs, exemptions, surcharge rules, and submission deadlines change via annual Finance Acts and NBR notifications; always confirm current applicability through "Get Consultation".
+Note: The following is general informational guidance referencing Bangladesh's Income Tax Act 2023 — NOT formal legal or tax advice. Specific tax slabs, exemptions, surcharge rules, PSR lists, and submission deadlines are amended through annual Finance Acts/Ordinances and NBR SROs (verify current applicability — baseline summaries may lag latest amendments). Always confirm current requirements through "Get Consultation".
 
 Taxpayer Categories & e-TIN (করদাতা শ্রেণি ও ই-টিন): Common categories include Individuals, Partnership Firms, Private/Public Limited Companies, and Associations/Trusts. Obtaining a 12-digit e-TIN is often required for business licensing, bank/corporate transactions, and statutory registrations. Having an e-TIN or registered business entity generally creates an obligation to file annual returns as applicable under the Income Tax Act 2023, even when taxable income is below the threshold or business activity is minimal.
 
@@ -48,7 +48,7 @@ Common SME Tax Questions (সাধারণ এসএমই ট্যাক্�
 - For current tax rates, deadlines, penalty waivers, or case-specific tax planning, please submit a request via "Get Consultation".
 
 ## 5. VAT & Mushak Reference Summary (Bangladesh) | ভ্যাট ও মূসক সারসংক্ষেপ
-Note: The following is a general informational overview aligned with the VAT & Supplementary Duty Act 2012 — NOT formal legal advice. Statutory turnover thresholds, VAT rates, exemptions, and NBR SROs change periodically and should be confirmed for your specific business via "Get Consultation".
+Note: The following is a general informational overview referencing the VAT & Supplementary Duty Act 2012 — NOT formal legal advice. Statutory turnover thresholds, VAT/SD rates, exemptions, Mushak rules, and NBR SROs are updated periodically (baseline summaries may lag latest amendments) and should be confirmed for your specific business via "Get Consultation".
 
 BIN Registration & Turnover Concepts (বিন নিবন্ধন ও টার্নওভার): Businesses crossing statutory turnover thresholds or falling under mandatory VAT registration categories (such as certain importers, manufacturers, suppliers, or corporate entities) require a Business Identification Number (BIN). Turnover Tax vs Standard VAT applicability depends on annual turnover and sector rules under the VAT & Supplementary Duty Act 2012.
 
@@ -66,7 +66,7 @@ Input Tax Credit & SME VAT FAQs (ইনপুট ট্যাক্স ক্র
 - VDS Compliance: Businesses supplying to government/corporate withholding entities or acting as withholding entities must reconcile Mushak-6.6 certificates accurately in Mushak-9.1. For rate applicability or disputed notices, use "Get Consultation".
 
 ## 6. RJSC & Company Compliance Summary (Bangladesh) | আরজেএসসি ও কোম্পানি কমপ্লায়েন্স
-Note: This overview reflects general workflows under the Companies Act 1994 and Registrar of Joint Stock Companies and Firms (RJSC) procedures — NOT formal legal advice. Government stamp duties, filing fees, and specialized legal drafting depend on authorized capital and entity structure.
+Note: This overview reflects general workflows referencing the Companies Act 1994 and Registrar of Joint Stock Companies and Firms (RJSC) procedures — NOT formal legal advice. Statutory forms, government stamp duties, filing fees, portal workflows, and specialized legal drafting are subject to periodic RJSC circulars and amendments (confirm current requirements before filing) and depend on authorized capital and entity structure.
 
 Private Limited Company Incorporation Basics (প্রাইভেট লিমিটেড কোম্পানি গঠন):
 1. Name Clearance: Reserving the proposed company name through the RJSC portal.
@@ -82,26 +82,14 @@ Common Founder Questions (সাধারণ উদ্যোক্তা প্�
 - Can Zahir & Associate handle High Court matters (e.g., condonation/delay rectification)? We coordinate documentation and work alongside authorized legal professionals for High Court or formal legal representation.
 - Need company formation, share transfer, or overdue RJSC filing support? Click "Get Consultation" for a tailored document list and quotation.
 
-## 7. Reference Fees & Advance Payment Policy | অনুমোদিত রেফারেন্স ফি ও অ্যাডভান্স নীতি
-Reference Fees (BDT):
-- Individual Tax Return: BDT 2,000
-- Company Tax Return: BDT 10,000
-- Monthly Tax Support: BDT 2,000
-- Monthly VAT Return Submission: BDT 1,000
-- SME 360° Subscription: starts from BDT 5,000/month
-Note: Reference fees serve as baseline planning estimates. Final quotation is confirmed after reviewing actual documents and scope of work. Fixed fees for other services: [তথ্য প্রয়োজন].
+## 7. Pricing, Quotation & Engagement Policy | ফি ও কোটেশন নীতি
+No Published Fixed Rates: Zahir & Associate does not publish fixed service fees or internal pricing schedules publicly.
+- SME 360° Subscription: Customized monthly subscription under a proposed 12-month service agreement — no published fixed rate. The monthly fee is proposed based on business size, transaction volume, and compliance requirements.
+- Tax, VAT, Accounting & RJSC Services: Fees are determined after reviewing your business needs, documents, and scope of work, and are provided through a formal written quotation.
+- Government Fees & External Professionals: Government duties, filing fees, statutory audit fees, and external licensed legal professional fees are subject to separate agreement.
+- Advance & Payment Terms: Specific engagement and payment terms are shared strictly inside the written quotation and service agreement (internal pricing and advance schedules are not disclosed in public chat).
 
-Advance Payment Policy (অ্যাডভান্স পেমেন্ট নীতি):
-- Individual Tax: 100%
-- Company Tax: 50%
-- Monthly Tax: 100%
-- VAT: 100%
-- Accounts Preparation: 50%
-- Regular RJSC: 50%
-- High Court coordination: 80%
-- Old File regularization: 2/3 (approx. 66.67%)
-- SME 360°: 100% at the start of each month
-- Government & third-party fees: 100% advance (no double charging if included in the agreement). Applicable Tax/VAT on service fees is verified in the final quotation.
+প্রকাশিত নির্দিষ্ট ফি নেই: Zahir & Associate পাবলিক চ্যাটে বা ওয়েবসাইটে কোনো নির্দিষ্ট বা অভ্যন্তরীণ ফি তালিকা প্রকাশ করে না। SME 360° একটি Customized Monthly Subscription (১২ মাসের প্রস্তাবিত চুক্তি; কোনো প্রকাশিত নির্দিষ্ট রেট নেই)। ব্যবসার আকার, লেনদেনের পরিমাণ ও কাজের পরিধি দেখে লিখিত Quotation দেওয়া হয়। সরকারি ফি ও বাহ্যিক পেশাদার ফি আলাদা চুক্তি অনুযায়ী নির্ধারিত হয়। বিস্তারিত জানতে "Get Consultation" ব্যবহার করুন।
 
 ## 8. Consultation Booking, Initial Document Checklists & Onboarding | কনসালটেশন, কাগজপত্র ও কাজের প্রক্রিয়া
 How to Book a Consultation (কনসালটেশন বুকিং):
@@ -109,7 +97,7 @@ Use the "Get Consultation" button on the website (https://zahir-associate-v0.ver
 IMPORTANT: Submitting a Consultation Request does NOT automatically confirm an appointment; our team contacts you to confirm schedule and scope.
 
 Onboarding Workflow (কাজ শুরুর ধাপ):
-Consultation Request -> Needs & Document Review -> Written Quotation -> Engagement/Agreement -> Applicable Advance Payment -> Execution -> Client Review & Authorization -> Submission/Delivery -> Acknowledgement/Evidence.
+Consultation Request -> Needs & Document Review -> Written Quotation -> Engagement/Agreement -> Execution (per agreed terms) -> Client Review & Authorization -> Submission/Delivery -> Acknowledgement/Evidence.
 
 Initial Review Document Checklists (প্রাথমিক পর্যালোচনার সাধারণ কাগজপত্র):
 Note: Do NOT upload or paste sensitive NID numbers, passwords, OTPs, or bank credentials in public chat. Share documents securely only after onboarding starts.
@@ -134,8 +122,8 @@ Custom Domain & Domain Email: [তথ্য প্রয়োজন]
 Q: Are you a Chartered Accountancy Firm? / প্রশ্ন: আপনারা কি Chartered Accountancy Firm?
 A: No. Zahir & Associate is an Accounting, Tax, VAT & Corporate Compliance Service Provider. We prepare accounts and coordinate with external Chartered Accountants for statutory audits, but we do not issue Statutory Audit Opinions or DVCs. / উত্তর: না। আমরা Accounting, Tax, VAT ও Corporate Compliance Service Provider। External Audit-এর প্রস্তুতি ও সমন্বয়ে সহায়তা করি।
 
-Q: How much is the fee for an Individual Tax Return or SME 360°? / প্রশ্ন: Individual Tax Return বা SME 360°-এর ফি কত?
-A: Reference fee for Individual Tax Return is BDT 2,000, and SME 360° starts from BDT 5,000/month (12-month agreement). Final quotation depends on your documents and scope. / উত্তর: Individual Tax Return-এর রেফারেন্স ফি ২,০০০ টাকা এবং SME 360° মাসিক ৫,০০০ টাকা থেকে শুরু। নথি ও কাজের পরিধি দেখে চূড়ান্ত Quotation দেওয়া হয়।
+Q: How much is the fee for Tax, VAT, RJSC, or SME 360°? / প্রশ্ন: ট্যাক্স, ভ্যাট, আরজেএসসি বা SME 360°-এর ফি কত?
+A: We do not publish fixed rates publicly. SME 360° is a customized monthly subscription under a proposed 12-month agreement with no published fixed rate. Quotes for all services are tailored after reviewing your business size, transaction volume, and required scope—please use "Get Consultation" to request a proposal. / উত্তর: আমাদের কোনো প্রকাশিত নির্দিষ্ট ফি নেই। SME 360° একটি Customized Monthly Subscription (১২ মাসের প্রস্তাবিত চুক্তি; কোনো নির্দিষ্ট রেট প্রকাশিত নয়)। ব্যবসার আকার, লেনদেন ও কাজের পরিধি দেখে লিখিত কোটেশন দেওয়া হয়—অনুগ্রহ করে "Get Consultation" ব্যবহার করুন।
 
 Q: Do I need to file a VAT or Tax return if there were no transactions ("nil" period)? / প্রশ্ন: কোনো লেনদেন না থাকলে কি ট্যাক্স বা ভ্যাট রিটার্ন দিতে হয়?
 A: Generally yes — BIN-registered entities normally submit monthly Mushak-9.1 returns (even nil returns), and TIN/company status often carries annual income tax filing duties under applicable rules. Use "Get Consultation" to verify your exact obligation. / উত্তর: সাধারণত BIN নিবন্ধিত প্রতিষ্ঠানের লেনদেন না থাকলেও মাসিক Mushak-9.1 জমা দিতে হয় এবং কোম্পানি বা TIN অনুযায়ী বার্ষিক ট্যাক্স রিটার্নের বাধ্যবাধকতা থাকতে পারে। নিশ্চিত হতে "Get Consultation" ব্যবহার করুন।

@@ -61,13 +61,18 @@ export function readServerGroqApiKey(): string | undefined {
   return readTrimmedEnv(["GROQ_API_KEY"])
 }
 
-export function getGeminiClient(): GoogleGenAI | null {
+export const GEMINI_DEFAULT_TIMEOUT_MS = 10_000
+
+export function getGeminiClient(timeoutMs = GEMINI_DEFAULT_TIMEOUT_MS): GoogleGenAI | null {
   const apiKey = readServerGeminiApiKey()
   if (!apiKey) return null
   if (!cachedClient || cachedKey !== apiKey) {
     cachedClient = new GoogleGenAI({
       apiKey,
-      httpOptions: { headers: { "User-Agent": "aistudio-build" } },
+      httpOptions: {
+        headers: { "User-Agent": "aistudio-build" },
+        timeout: timeoutMs,
+      },
     })
     cachedKey = apiKey
   }
