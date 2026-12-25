@@ -11,7 +11,7 @@ export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
 const validateWorkbookSchema = z.object({
-  rows: z.array(z.record(z.unknown())).max(500, "Maximum 500 rows per batch."),
+  rows: z.array(z.record(z.string(), z.unknown())).max(500, "Maximum 500 rows per batch."),
 })
 
 const PRIVATE_HEADERS = {

@@ -11,7 +11,7 @@ export type AdminCheck =
 /** Server-side authorization: valid Supabase session AND an active row in admin_users. */
 export async function getAdmin(): Promise<AdminCheck> {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const {
       data: { user },
       error,

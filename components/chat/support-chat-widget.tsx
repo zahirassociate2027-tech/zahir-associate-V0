@@ -5,6 +5,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { CalendarCheck, RotateCcw, Send, X } from "lucide-react"
 import { useConsultation } from "@/components/consultation/consultation-provider"
+import { formatPlainChatReply } from "@/lib/ai/format-reply"
 
 type ChatMessage = {
   id: string
@@ -140,7 +141,7 @@ export function SupportChatWidget() {
       const assistantMessage: ChatMessage = {
         id: `assistant-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         role: "assistant",
-        content: data.reply,
+        content: formatPlainChatReply(data.reply),
       }
 
       setMessages((prev) => [...prev, assistantMessage])
@@ -343,7 +344,7 @@ export function SupportChatWidget() {
                     />
                   </span>
                   <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm border border-teal-400/20 bg-[#0d2829] px-3.5 py-2.5 text-[13px] leading-relaxed text-slate-100 shadow-sm">
-                    {msg.content}
+                    {formatPlainChatReply(msg.content)}
                   </div>
                 </div>
               ),

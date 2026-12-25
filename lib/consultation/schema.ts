@@ -63,8 +63,8 @@ export const consultationInputSchema = z.object({
     .optional()
     .transform((v) => (v ? v : undefined))
     .refine((v) => !v || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), "Enter a valid email address"),
-  service: z.enum(CONSULTATION_SERVICES, { errorMap: () => ({ message: "Please select a service" }) }),
-  method: z.enum(CONSULTATION_METHODS, { errorMap: () => ({ message: "Please select a consultation method" }) }),
+  service: z.enum(CONSULTATION_SERVICES, { error: "Please select a service" }),
+  method: z.enum(CONSULTATION_METHODS, { error: "Please select a consultation method" }),
   preferredDate: z
     .string()
     .optional()
@@ -78,7 +78,7 @@ export const consultationInputSchema = z.object({
     .transform((v) => (v ? v : undefined))
     .refine((v) => !v || /^([01]\d|2[0-3]):[0-5]\d$/.test(v), "Invalid time"),
   requirements: optionalText(1500),
-  privacyConsent: z.literal(true, { errorMap: () => ({ message: "You must agree to the privacy statement" }) }),
+  privacyConsent: z.literal(true, { error: "You must agree to the privacy statement" }),
   source: z.enum(["website", "chatbot"]).default("website"),
   idempotencyKey: z.string().uuid(),
   website: z.string().max(0).optional(), // honeypot

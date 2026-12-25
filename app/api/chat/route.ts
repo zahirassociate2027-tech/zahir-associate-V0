@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import { getGeminiClient, readServerGroqApiKey } from "@/lib/ai/gemini"
 import { buildRagSystemInstruction } from "@/lib/ai/knowledge"
+import { formatPlainChatReply } from "@/lib/ai/format-reply"
 import {
   buildPolicyGuardrailReply,
   retrieveKnowledgeChunks,
@@ -315,7 +316,7 @@ export async function POST(request: Request) {
   if (relevance === "private_request" || relevance === "irrelevant") {
     return NextResponse.json(
       {
-        reply: buildPolicyGuardrailReply(relevance, latestUserText),
+        reply: formatPlainChatReply(buildPolicyGuardrailReply(relevance, latestUserText)),
         provider: "policy",
       },
       { headers: { "Cache-Control": "no-store" } },
@@ -348,7 +349,7 @@ export async function POST(request: Request) {
       )
       if (geminiReply) {
         return NextResponse.json(
-          { reply: geminiReply, provider: "gemini" },
+          { reply: formatPlainChatReply(geminiReply), provider: "gemini" },
           { headers: { "Cache-Control": "no-store" } },
         )
       }
@@ -363,7 +364,7 @@ export async function POST(request: Request) {
       const groqReply = await callGroqWithBudget(groqApiKey, turns, systemInstruction, deadlineMs)
       if (groqReply) {
         return NextResponse.json(
-          { reply: groqReply, provider: "groq" },
+          { reply: formatPlainChatReply(groqReply), provider: "groq" },
           { headers: { "Cache-Control": "no-store" } },
         )
       }

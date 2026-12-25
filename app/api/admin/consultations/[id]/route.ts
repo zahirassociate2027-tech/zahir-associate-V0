@@ -13,10 +13,11 @@ function denied(reason: "unauthenticated" | "forbidden" | "error") {
   return NextResponse.json({ error: reason }, { status: reason === "unauthenticated" ? 401 : reason === "forbidden" ? 403 : 500 })
 }
 
-export async function GET(_request: Request, { params }: { params: { id: string } }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const auth = await getAdmin()
   if (!auth.ok) return denied(auth.reason)
-  const id = idSchema.safeParse(params.id)
+  const { id: rawId } = await params
+  const id = idSchema.safeParse(rawId)
   if (!id.success) return NextResponse.json({ error: "invalid_id" }, { status: 400 })
 
   try {
@@ -44,7 +45,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
   }
 }
 
-export async function PATCH(request: Request, { params }: { params: { id: string } }) {
+export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const auth = await getAdmin()
   if (!auth.ok) return denied(auth.reason)
 
@@ -52,7 +53,8 @@ export async function PATCH(request: Request, { params }: { params: { id: string
   const host = request.headers.get("host")
   if (origin && host && new URL(origin).host !== host) return NextResponse.json({ error: "forbidden" }, { status: 403 })
 
-  const id = idSchema.safeParse(params.id)
+  const { id: rawId } = await params
+  const id = idSchema.safeParse(rawId)
   if (!id.success) return NextResponse.json({ error: "invalid_id" }, { status: 400 })
 
   let body: unknown
