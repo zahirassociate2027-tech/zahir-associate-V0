@@ -2,9 +2,11 @@
 
 import { useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import useSWR, { mutate as globalMutate } from "swr"
 import {
   BarChart3,
+  BriefcaseBusiness,
   CalendarClock,
   CheckCircle2,
   Clock,
@@ -319,6 +321,24 @@ export function AdminDashboard({ adminEmail, adminName, adminRole }: AdminDashbo
                 </button>
               )
             })}
+            <Link
+              href="/admin/careers"
+              title={sidebarCollapsed ? "Careers (Preview)" : undefined}
+              onClick={() => setMobileNavOpen(false)}
+              className={`group flex w-full items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-left text-sm font-medium text-white/70 transition hover:bg-white/[0.06] hover:text-white ${
+                sidebarCollapsed ? "lg:justify-center lg:px-2" : ""
+              }`}
+            >
+              <BriefcaseBusiness className="size-4.5 shrink-0 text-amber-200/85 group-hover:text-amber-200" />
+              <span className={`flex-1 truncate ${sidebarCollapsed ? "lg:hidden" : ""}`}>Careers</span>
+              <span
+                className={`rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-[10px] font-medium text-amber-200 ${
+                  sidebarCollapsed ? "lg:hidden" : ""
+                }`}
+              >
+                Preview
+              </span>
+            </Link>
           </nav>
 
           <div className="border-t border-white/10 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
