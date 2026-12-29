@@ -1,0 +1,7 @@
+[build.environment]
+  # These values are public by design: Next.js inlines NEXT_PUBLIC_* variables into
+  # the browser bundle, and Supabase's project URL and anon key are meant to be there.
+  # SUPABASE_URL is listed because it holds the same value as NEXT_PUBLIC_SUPABASE_URL.
+  # Every other secret (service role key, AI keys, salts) is still scanned for.
+  # Never add SUPABASE_SERVICE_ROLE_KEY or an API key to this list.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_URL"
