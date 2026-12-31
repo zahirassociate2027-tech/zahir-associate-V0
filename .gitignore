@@ -26,3 +26,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prevent public source/export archives
+/public/downloads/
+/public/**/*.zip
+/private-backups/
